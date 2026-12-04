@@ -15,64 +15,62 @@
 <body>
   <header class="top">
     <div class="wrap">
-      <a class="brand" href="index.html">Eignungstest-Training</a>
-      <div class="beruf">Üben für die Lehrstellensuche</div>
-      <nav class="nav">
-        <a href="#so-funktionierts">So funktioniert es</a>
-      </nav>
+      <div class="brand-group">
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span>Eignungstest-Training</span>
+        </a>
+      </div>
+      <div class="beruf">Vorbereitung Lehrstellensuche</div>
     </div>
   </header>
 
   <main class="wrap">
-    <section class="hero single">
-      <div>
-        <p class="kicker">Kostenlose Vorbereitung für die Lehrstellensuche</p>
-        <h1 style="margin-top:8px">Eignungstest-Training</h1>
-        <p class="lead" style="margin-top:18px">Viele Betriebe verlangen vor einer Lehrstelle einen Eignungstest. Hier übst du typische Aufgaben, einzeln mit Lösungsweg oder als ganze Testsimulation mit Zeitlimit.</p>
-      </div>
+    <section class="landing-hero">
+      <p class="kicker">Vorbereitung Lehrstellensuche</p>
+      <h1>Gezielt auf den Eignungstest vorbereiten.</h1>
+      <p class="lead">Wähle deinen Beruf, übe einzelne Aufgabenbereiche mit Lösungsweg oder simuliere den ganzen Ablauf unter Zeitdruck.</p>
     </section>
 
-    <section class="section">
-      <h2>Beruf wählen</h2>
-      <div class="rows">
-        <a class="row" href="kv/index.html">
-          <span>
-            <span class="beruf-dot" style="--c:#1f4fd6" aria-hidden="true"></span>Kauffrau / Kaufmann EFZ
-            <span class="sub">KV · Wirtschaft und Administration · 8 Aufgabentypen bereit</span>
-          </span>
-          <span class="arr" aria-hidden="true">↗</span>
-        </a>
-        <a class="row" href="fage/index.html">
-          <span>
-            <span class="beruf-dot" style="--c:#00a86b" aria-hidden="true"></span>Fachfrau / Fachmann Gesundheit EFZ
-            <span class="sub">FaGe · Gesundheit und Soziales · 12 Aufgabentypen bereit</span>
-          </span>
-          <span class="arr" aria-hidden="true">↗</span>
-        </a>
-        <div class="row off">
-          <span>
-            Weitere Berufe
-            <span class="sub">Folgen nach und nach.</span>
-          </span>
-          <span class="arr note">in Vorbereitung</span>
+    <section class="job-grid">
+      <a class="card click job-card" href="kv/index.html" style="--job-c:#2553d6;--job-grad:linear-gradient(90deg,#2553d6,#60a5fa)">
+        <div>
+          <div class="job-top">
+            <span class="job-area">KV · Wirtschaft und Administration</span>
+            <span class="job-count">21 Typen bereit</span>
+          </div>
+          <div class="job-title">Kauffrau / Kaufmann EFZ</div>
         </div>
-      </div>
-    </section>
+        <div class="job-foot">
+          <span>Training öffnen</span>
+          <span aria-hidden="true">→</span>
+        </div>
+      </a>
 
-    <section class="section" id="so-funktionierts">
-      <h2>So funktioniert es</h2>
-      <div class="steps">
+      <a class="card click job-card" href="fage/index.html" style="--job-c:#0b875b;--job-grad:linear-gradient(90deg,#0b875b,#34d399)">
         <div>
-          <b>Gezielt üben</b>
-          <p>Du wählst einen Aufgabentyp und eine Schwierigkeit. Nach jeder Aufgabe siehst du die Lösung und den Lösungsweg.</p>
+          <div class="job-top">
+            <span class="job-area">FaGe · Gesundheit und Soziales</span>
+            <span class="job-count">21 Typen bereit</span>
+          </div>
+          <div class="job-title">Fachfrau / Fachmann Gesundheit EFZ</div>
         </div>
-        <div>
-          <b>Test simulieren</b>
-          <p>Alle Teile nacheinander mit Zeitlimit und ohne Hilfen. Am Schluss bekommst du eine Auswertung nach Bereich und Empfehlungen.</p>
+        <div class="job-foot">
+          <span>Training öffnen</span>
+          <span aria-hidden="true">→</span>
         </div>
+      </a>
+
+      <div class="card job-card off">
         <div>
-          <b>Ohne Login</b>
-          <p>Alle Aufgaben werden bei jedem Durchgang neu erzeugt. Es werden keine Daten übertragen, Resultate bleiben nur in deinem Browser.</p>
+          <div class="job-top">
+            <span class="job-area">Weitere Berufe</span>
+            <span class="job-count">in Vorbereitung</span>
+          </div>
+          <div class="job-title">Weitere Lehrberufe</div>
+        </div>
+        <div class="job-foot">
+          <span>Folgen nach und nach</span>
         </div>
       </div>
     </section>
@@ -82,8 +80,8 @@
 
   <footer class="foot">
     <div class="wrap">
-      <div>Eignungstest-Training</div>
-      <div>Unabhängiges Übungsangebot, kein offizielles Angebot eines Testanbieters.</div>
+      <span>Eignungstest-Training</span>
+      <span>Unabhängiges Übungsangebot, kein offizielles Angebot eines Testanbieters.</span>
     </div>
   </footer>
   <script src="shared/pwa.js"></script>

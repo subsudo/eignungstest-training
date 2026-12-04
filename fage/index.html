@@ -15,12 +15,18 @@
 <body>
   <header class="top">
     <div class="wrap">
-      <a class="brand" href="../index.html">Eignungstest-Training</a>
-      <div class="beruf">Fachfrau / Fachmann Gesundheit EFZ</div>
+      <div class="brand-group">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span>Eignungstest-Training</span>
+        </a>
+        <span class="brand-sep" aria-hidden="true">/</span>
+        <span class="beruf">Fachfrau / Fachmann Gesundheit EFZ</span>
+      </div>
       <nav class="nav">
-        <a href="#" id="nav-home">Übersicht</a>
-        <a href="#" id="nav-practice">Üben</a>
-        <a href="../index.html">Alle Berufe</a>
+        <a href="#" id="nav-home" class="active">Üben</a>
+        <a href="#" id="nav-sim">Simulation</a>
+        <a href="../index.html">Berufe</a>
       </nav>
     </div>
   </header>
@@ -29,8 +35,8 @@
 
   <footer class="foot">
     <div class="wrap">
-      <div>FaGe Training · Eignungstest-Training</div>
-      <div>Unabhängiges Übungsangebot, kein offizielles Angebot eines Testanbieters.</div>
+      <span>FaGe Training · Eignungstest-Training</span>
+      <span>Unabhängiges Übungsangebot, kein offizielles Angebot eines Testanbieters.</span>
     </div>
   </footer>
   <script src="../shared/pwa.js"></script>
@@ -38,6 +44,9 @@
   <script src="../shared/aufgaben-basis.js"></script>
   <script src="../shared/aufgaben-logik.js"></script>
   <script src="../shared/aufgaben-org.js"></script>
+  <script src="../shared/aufgaben-deutsch.js"></script>
+  <script src="../shared/aufgaben-englisch.js"></script>
+  <script src="../shared/aufgaben-merk.js"></script>
   <script src="config.js"></script>
 </body>
 </html>

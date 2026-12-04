@@ -2,42 +2,27 @@
 
 ## Stand (4. Dezember 2026)
 
-- Lauffähige Version online unter https://subsudo.github.io/eignungstest-training/ (GitHub Pages aus `main`, `referenz/` lokal und in `.gitignore`).
-- 12 Aufgabentypen fertig: Terminplanung, Unternehmensgeschichte, Farbkombination, Zeichenkombination, Schätzen, Rechnen, Zahlenreihen, Koordinaten, Verbale Analogien, Figurale Analogien, Numerische Verarbeitung, Räumliches Sehen.
-- Gestaltung «Schweizer Raster» vollständig umgesetzt (`shared/style.css`, `shared/engine.js`, `index.html`, `fage/index.html`, Akzentfarbe aus `fage/config.js`).
-- Web-App-Manifest (`manifest.webmanifest`), App-Symbole (`shared/icon.svg` und PNGs) und mobiler Hinweis «Zum Home-Bildschirm hinzufügen» (`shared/pwa.js`) ergänzt.
-- Mit `tools/robot.py` getestet (alle 12 Typen Stufe 1 und 3, ganze Simulation, Desktop 1280 px und Handy 375 px inkl. iOS-Hinweis und Überlauf-Prüfung, keine Fehler).
+- Live auf GitHub Pages: https://subsudo.github.io/eignungstest-training/ (`subsudo/eignungstest-training`, `referenz/` lokal und in `.gitignore`).
+- **Design «Atelier» umgesetzt:** sanfter Tageslicht-Verlauf, transluzente Kopfzeile, satinierte Karten, 1.75-px-Strich-Icons, Bereichs-Filter und direkte Stufenwahl, ohne Werbefloskeln.
+- **KV (Kauffrau / Kaufmann EFZ) komplett (21 / 21 Aufgabentypen):** Merkfähigkeit (Piktogramme & Text inkl. Lernteil am Anfang und Abfrage am Ende der Simulation), Deutsch (4), Englisch (3), Organisation (Terminplanung mit Solver), Französisch (3 inkl. SVG-Szenen), Vernetztes Denken (Unternehmensgeschichte), Mathematik (2), Logik (2), Digitale Kompetenzen (SVG-Diagramm-Generator & IT), Konzentration (2).
+- **FaGe (Fachfrau / Fachmann Gesundheit EFZ) bei 21 / 24 Aufgabentypen:** profitiert direkt von allen gemeinsamen Sprach-, Merkfähigkeits-, Organisations- und Logik-Typen.
+- Mit `tools/robot.py` geprüft (alle 21 KV-Typen Stufe 1 & 3, 23-teilige KV-Simulation, FaGe-Startseite + 4 FaGe-Typen, Desktop 1280 px und Handy 375 px, `ERRORS []`).
 
-## Phase 1: Gestaltung umsetzen (erledigt)
+## Erledigte Phasen
 
-1. Ansichten in `engine.js` auf «Schweizer Raster» umgebaut (siehe `docs/design.md`).
-2. Akzentfarbe pro Beruf aus `config.js` gesetzt (`--accent`).
-3. Einstiegsseite (`index.html`) und Berufskopf (`fage/index.html`) neu gestaltet.
-4. Hinweis «Zum Home-Bildschirm hinzufügen» (`shared/pwa.js`, nur iPhone/Android, nicht im installierten Modus), Web-App-Manifest und App-Symbole ergänzt.
-5. Auf 375 px und 1280 px geprüft, Roboter grün (`ERRORS []`).
+- **Phase 1:** Gestaltung «Atelier» vollständig umgesetzt, Manifest, App-Symbole und mobiler Home-Bildschirm-Hinweis integriert.
+- **Phase 2:** GitHub Pages (`subsudo/eignungstest-training`) aktiviert.
+- **Phase 3:** Logik & Wahrnehmung (Verbale Analogien, Figurale Analogien, Räumliches Sehen).
+- **Phase 4:** Organisation & Vernetztes Denken (Terminplanung mit exaktem Backtracking-Solver, Unternehmensgeschichte).
+- **Phase 5 (KV komplett):** Digitale Kompetenzen, Deutsch (4), Englisch (3), Französisch (3), Merkfähigkeit (Piktogramme & Text).
 
-## Phase 2: GitHub Pages (erledigt)
+## Nächste Schritte
 
-Öffentliches Repository `subsudo/eignungstest-training` angelegt, GitHub Pages aus `main` aktiviert. `referenz/` bleibt draussen.
-
-## Phase 3: Logik und Wahrnehmung (erledigt)
-
-Figurale Analogien (SVG-Generator), Räumliches Sehen (3D-zu-2D-SVG-Generator mit Verdeckungs- und Eindeutigkeitsprüfung), Verbale Analogien (60 eigene Aufgaben in 3 Stufen) in `shared/aufgaben-logik.js` umgesetzt und in FaGe eingebunden.
-
-## Phase 4: Organisation und Vernetztes Denken (erledigt)
-
-Terminplanung (Wochenplan Mo bis Fr, 08 bis 17 Uhr, mit Backtracking-Solver für eindeutige Lösungen und Touch-Bedienung ohne Drag and Drop) sowie Unternehmensgeschichte (Generator mit Firmentext, Kennzahlen-Tabelle, Organigramm und 3 Kombinationsfragen) in `shared/aufgaben-org.js` umgesetzt und in FaGe eingebunden.
-
-## Phase 5: Kaufmännische Berufe (KV) vorziehen + Sprache und Wissen
-
-KV-App (`kv/index.html`, `kv/config.js`, Akzentfarbe `#1f4fd6`) ist vorbereitet und teilt die 12 allgemeinen Aufgabentypen mit FaGe. Sobald die Unterlagen in `referenz/kv/` liegen: KV-spezifische Aufgabentypen und gemeinsame Sprach-/Wissenstypen (Deutsch, Englisch, Merkfähigkeit, KV-Spezifisches) zuerst umsetzen, danach FaGe-spezifische Typen (Naturwissenschaften) ergänzen. Aufgabenbanken als JSON/JS-Dateien in `shared/` oder im jeweiligen Berufsordner, von Christoph fachlich prüfen lassen.
-
-## Phase 6: Druck und weitere Berufe
-
-Übungsblätter mit Lösungsblatt als druckbare Seite. Zweiter Beruf nach Wahl von Christoph.
+1. **FaGe abschliessen (noch 3 Typen):** Deutsch Formulieren, Naturwissenschaften (Biologie/Körper/Chemie), Wahrnehmung Fotos zusammensetzen.
+2. **Aufgabenbanken fachlich prüfen und ausbauen** (weitere Texte/Sätze für noch mehr Abwechslung im Dauereinsatz).
+3. **Phase 6: Druck & weitere Berufe:** Druckbare Übungsblätter mit Lösungsblatt, weitere Berufe nach Wahl von Christoph (z.B. Detailhandel, Gewerbe, Informatik).
 
 ## Offene Fragen
 
-- Zeitlimits pro Teil im echten Test sind unbekannt; aktuell Schätzwerte in `fage/config.js`.
-- Sollen Lernende ihre Auswertung als Datei exportieren können (zusätzlich zum Drucken)?
-- Welche Berufe folgen als Nächstes?
+- Sollen Verhaltensaufgaben (Kundenkontakt / Teamarbeit) später als optionaler Reflexionsteil ohne Punktzahl ergänzt werden?
+- Welche weiteren Berufe folgen nach KV und FaGe?

@@ -25,10 +25,15 @@ Projektverantwortlich: Christoph (Bildung, FuturX Luzern).
 ```
 index.html              Einstiegsseite: Beruf wählen
 shared/engine.js        App-Rahmen: Menü, Lernmodus, Testsimulation, Auswertung, Hilfsfunktionen (ET.*)
-shared/aufgaben-basis.js  Berufsunabhängige Aufgabentypen (Kurzzeit, Mathe, Konzentration, Numerisch)
-shared/aufgaben-logik.js  Logik & Wahrnehmung (Verbale/Figurale Analogien, Räumliches Sehen)
-shared/aufgaben-org.js    Organisation & Vernetztes Denken (Terminplanung, Unternehmensgeschichte)
-shared/style.css        Gestaltung «Schweizer Raster»
+shared/aufgaben-basis.js      Kurzzeitgedächtnis, Mathematik, Konzentration, Numerisch
+shared/aufgaben-logik.js      Verbale/Figurale Analogien, Räumliches Sehen
+shared/aufgaben-org.js        Terminplanung (mit Solver), Unternehmensgeschichte
+shared/aufgaben-digital.js    Digitale Kompetenzen (SVG-Diagramme und IT)
+shared/aufgaben-deutsch.js    Deutsch (Rechtschreibung, Grammatik, Textverständnis, Wortschatz)
+shared/aufgaben-englisch.js   Englisch (Grammatik, Kommunizieren, Wortschatz)
+shared/aufgaben-franzoesisch.js Französisch (Grammatik, Kommunizieren, Wortschatz mit SVGs)
+shared/aufgaben-merk.js       Merkfähigkeit (Piktogramme und Text, Lernteil + Abfrage)
+shared/style.css              Gestaltung «Atelier» (siehe docs/design.md)
 shared/pwa.js           Hinweis «Zum Home-Bildschirm hinzufügen» (nur mobil)
 shared/fonts/           Inter Tight (OFL), lokal
 kv/index.html           KV-App (Kauffrau / Kaufmann EFZ, Akzent #1f4fd6)
