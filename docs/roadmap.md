@@ -2,11 +2,11 @@
 
 ## Stand (4. Dezember 2026)
 
-- Lauffähige Version mit Einstiegsseite, FaGe-App, Lernmodus, Testsimulation (Zeitlimit pro Teil) und Auswertung.
-- 7 Aufgabentypen fertig: Farbkombination, Zeichenkombination, Schätzen, Rechnen, Zahlenreihen, Koordinaten, Numerische Verarbeitung.
+- Lauffähige Version online unter https://subsudo.github.io/eignungstest-training/ (GitHub Pages aus `main`, `referenz/` lokal und in `.gitignore`).
+- 10 Aufgabentypen fertig: Farbkombination, Zeichenkombination, Schätzen, Rechnen, Zahlenreihen, Koordinaten, Verbale Analogien, Figurale Analogien, Numerische Verarbeitung, Räumliches Sehen.
 - Gestaltung «Schweizer Raster» vollständig umgesetzt (`shared/style.css`, `shared/engine.js`, `index.html`, `fage/index.html`, Akzentfarbe aus `fage/config.js`).
 - Web-App-Manifest (`manifest.webmanifest`), App-Symbole (`shared/icon.svg` und PNGs) und mobiler Hinweis «Zum Home-Bildschirm hinzufügen» (`shared/pwa.js`) ergänzt.
-- Mit `tools/robot.py` getestet (alle Typen Stufe 1 und 3, ganze Simulation, Desktop 1280 px und Handy 375 px inkl. iOS-Hinweis und Überlauf-Prüfung, keine Fehler).
+- Mit `tools/robot.py` getestet (alle 10 Typen Stufe 1 und 3, ganze Simulation, Desktop 1280 px und Handy 375 px inkl. iOS-Hinweis und Überlauf-Prüfung, keine Fehler).
 
 ## Phase 1: Gestaltung umsetzen (erledigt)
 
@@ -16,13 +16,13 @@
 4. Hinweis «Zum Home-Bildschirm hinzufügen» (`shared/pwa.js`, nur iPhone/Android, nicht im installierten Modus), Web-App-Manifest und App-Symbole ergänzt.
 5. Auf 375 px und 1280 px geprüft, Roboter grün (`ERRORS []`).
 
-## Phase 2: GitHub Pages
+## Phase 2: GitHub Pages (erledigt)
 
-Öffentliches Repository anlegen (Name mit Christoph klären, z.B. `eignungstest-training`), GitHub Pages aus dem Hauptzweig. `referenz/` bleibt draussen. Nur nach Rückfrage pushen.
+Öffentliches Repository `subsudo/eignungstest-training` angelegt, GitHub Pages aus `main` aktiviert. `referenz/` bleibt draussen.
 
-## Phase 3: Logik und Wahrnehmung
+## Phase 3: Logik und Wahrnehmung (erledigt)
 
-Figurale Analogien, Räumliches Sehen, Verbale Analogien.
+Figurale Analogien (SVG-Generator), Räumliches Sehen (3D-zu-2D-SVG-Generator mit Verdeckungs- und Eindeutigkeitsprüfung), Verbale Analogien (60 eigene Aufgaben in 3 Stufen) in `shared/aufgaben-logik.js` umgesetzt und in FaGe eingebunden.
 
 ## Phase 4: Organisation und Vernetztes Denken
 

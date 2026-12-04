@@ -27,11 +27,11 @@ Stufen: 1 = Einstieg, 2 = wie im Test, 3 = schwieriger. Der Bereich Textschreibe
 | 8 | Naturwissenschaften | Grundwissen | – | offen | Textbank (FaGe-nah: Biologie, Körper, Chemie) |
 | 9 | Konzentration | Zahlenreihen vergleichen | zahlenreihen | fertig | Generator |
 | 9 | Konzentration | Koordinaten | koordinaten | fertig | Generator |
-| 10 | Logik | Verbale Analogien | – | offen | Textbank |
-| 10 | Logik | Figurale Analogien | – | offen | Generator mit SVG |
+| 10 | Logik | Verbale Analogien | verbale | fertig | Textbank (60 eigene Aufgaben) |
+| 10 | Logik | Figurale Analogien | figurale | fertig | Generator mit SVG |
 | 10 | Logik | Numerische Verarbeitung | numerisch | fertig | Generator |
 | 11 | Wahrnehmung | Fotos zusammensetzen | – | offen | eigene Bilder/Illustrationen zerschneiden |
-| 11 | Wahrnehmung | Räumliches Sehen | – | offen | Generator mit SVG |
+| 11 | Wahrnehmung | Räumliches Sehen | raeumlich | fertig | Generator mit SVG |
 
 ## Bauregeln (fertige Typen)
 

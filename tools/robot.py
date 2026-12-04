@@ -21,7 +21,10 @@ TYPES = [
     'Zeichenkombination',
     'Schätzaufgaben',
     'Rechnen',
+    'Verbale Analogien',
+    'Figurale Analogien',
     'Numerische Verarbeitung',
+    'Räumliches Sehen',
 ]
 
 
@@ -57,6 +60,9 @@ async def step(p):
         return
     if await p.locator('.numpad button').count():
         await p.locator('.numpad button').first.click()
+        return
+    if await p.locator('.dir-btn').count():
+        await p.locator('.dir-btn').first.click()
         return
     if await p.locator('.choices .choice').count():
         await p.locator('.choices .choice').first.click()
@@ -201,6 +207,15 @@ async def main():
             await pm.click("text=Los geht's")
             await check_overflow(pm, 'mobile-task-zr', errs)
             await pm.screenshot(path=str(OUT / '05_task_zr_375.png'), full_page=True)
+
+            # Neue Phase-3-Typen auf 375 px prüfen
+            for slug, label in [('verbale', 'Verbale Analogien'), ('figurale', 'Figurale Analogien'), ('raeumlich', 'Räumliches Sehen')]:
+                await pm.click('#nav-practice')
+                await pm.locator('.catalog .row .t', has_text=re.compile(f'^{re.escape(label)}$')).first.click()
+                await pm.locator('.seg button', has_text='Stufe 2').click()
+                await pm.click("text=Los geht's")
+                await check_overflow(pm, f'mobile-task-{slug}', errs)
+                await pm.screenshot(path=str(OUT / f'06_task_{slug}_375.png'), full_page=True)
 
             # Home mit gespeicherter Simulation auf 375 px
             if hist_json:

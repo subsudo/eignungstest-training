@@ -17,8 +17,8 @@ ET.app({
     { name: 'Mathematik', typen: ['schaetzen', 'rechnen'] },
     { name: 'Naturwissenschaften', geplant: ['Grundwissen Biologie, Chemie, Physik'] },
     { name: 'Konzentration', typen: ['zahlenreihen', 'koordinaten'] },
-    { name: 'Logik', typen: ['numerisch'], geplant: ['Verbale Analogien', 'Figurale Analogien'] },
-    { name: 'Wahrnehmung', geplant: ['Fotos zusammensetzen', 'Räumliches Sehen'] },
+    { name: 'Logik', typen: ['verbale', 'figurale', 'numerisch'] },
+    { name: 'Wahrnehmung', typen: ['raeumlich'], geplant: ['Fotos zusammensetzen'] },
   ],
   test: [
     { typ: 'farben', aufgaben: 4, sekunden: 120, stufe: 2 },
@@ -27,7 +27,10 @@ ET.app({
     { typ: 'rechnen', aufgaben: 5, sekunden: 300, stufe: 2 },
     { typ: 'zahlenreihen', aufgaben: 4, sekunden: 150, stufe: 2 },
     { typ: 'koordinaten', aufgaben: 2, sekunden: 60, stufe: 2 },
+    { typ: 'verbale', aufgaben: 5, sekunden: 150, stufe: 2 },
+    { typ: 'figurale', aufgaben: 5, sekunden: 180, stufe: 2 },
     { typ: 'numerisch', aufgaben: 4, sekunden: 180, stufe: 2 },
+    { typ: 'raeumlich', aufgaben: 5, sekunden: 180, stufe: 2 },
   ],
   testHinweis: 'Die Zeitlimits sind Schätzwerte. Der echte Test enthält weitere Bereiche, die hier nach und nach ergänzt werden.',
 });
