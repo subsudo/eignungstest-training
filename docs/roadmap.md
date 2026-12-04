@@ -1,0 +1,43 @@
+# Roadmap
+
+## Stand (4. Dezember 2026)
+
+- Lauffähige Version mit Einstiegsseite, FaGe-App, Lernmodus, Testsimulation (Zeitlimit pro Teil) und Auswertung.
+- 7 Aufgabentypen fertig: Farbkombination, Zeichenkombination, Schätzen, Rechnen, Zahlenreihen, Koordinaten, Numerische Verarbeitung.
+- Gestaltung «Schweizer Raster» vollständig umgesetzt (`shared/style.css`, `shared/engine.js`, `index.html`, `fage/index.html`, Akzentfarbe aus `fage/config.js`).
+- Web-App-Manifest (`manifest.webmanifest`), App-Symbole (`shared/icon.svg` und PNGs) und mobiler Hinweis «Zum Home-Bildschirm hinzufügen» (`shared/pwa.js`) ergänzt.
+- Mit `tools/robot.py` getestet (alle Typen Stufe 1 und 3, ganze Simulation, Desktop 1280 px und Handy 375 px inkl. iOS-Hinweis und Überlauf-Prüfung, keine Fehler).
+
+## Phase 1: Gestaltung umsetzen (erledigt)
+
+1. Ansichten in `engine.js` auf «Schweizer Raster» umgebaut (siehe `docs/design.md`).
+2. Akzentfarbe pro Beruf aus `config.js` gesetzt (`--accent`).
+3. Einstiegsseite (`index.html`) und Berufskopf (`fage/index.html`) neu gestaltet.
+4. Hinweis «Zum Home-Bildschirm hinzufügen» (`shared/pwa.js`, nur iPhone/Android, nicht im installierten Modus), Web-App-Manifest und App-Symbole ergänzt.
+5. Auf 375 px und 1280 px geprüft, Roboter grün (`ERRORS []`).
+
+## Phase 2: GitHub Pages
+
+Öffentliches Repository anlegen (Name mit Christoph klären, z.B. `eignungstest-training`), GitHub Pages aus dem Hauptzweig. `referenz/` bleibt draussen. Nur nach Rückfrage pushen.
+
+## Phase 3: Logik und Wahrnehmung
+
+Figurale Analogien, Räumliches Sehen, Verbale Analogien.
+
+## Phase 4: Organisation und Vernetztes Denken
+
+Terminplanung mit Solver, Unternehmensgeschichte.
+
+## Phase 5: Sprache und Wissen
+
+Deutsch (5 Typen), Englisch (3 Typen), Naturwissenschaften, Merkfähigkeit mit Lernteil und Abfrage. Aufgabenbanken als JSON-Dateien im Berufsordner oder in `shared/`, von Christoph fachlich prüfen lassen.
+
+## Phase 6: Druck und weitere Berufe
+
+Übungsblätter mit Lösungsblatt als druckbare Seite. Zweiter Beruf nach Wahl von Christoph.
+
+## Offene Fragen
+
+- Zeitlimits pro Teil im echten Test sind unbekannt; aktuell Schätzwerte in `fage/config.js`.
+- Sollen Lernende ihre Auswertung als Datei exportieren können (zusätzlich zum Drucken)?
+- Welche Berufe folgen als Nächstes?
