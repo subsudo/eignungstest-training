@@ -42,9 +42,12 @@ KV_TYPES = [
 ]
 
 FAGE_EXTRA = [
+    'Formulieren',
     'Farbkombination',
     'Zeichenkombination',
+    'Grundwissen Naturwissenschaften',
     'Numerische Verarbeitung',
+    'Fotos zusammensetzen',
     'Räumliches Sehen',
 ]
 
@@ -68,6 +71,18 @@ async def step(p):
     if await p.locator('.pic-yn').count():
         for grp in await p.locator('.pic-yn').all():
             await grp.locator('button').first.click()
+        await p.locator('.ui .btn.primary').click()
+        return
+    # Formulieren Kurztext (.form-select)
+    if await p.locator('.form-select').count():
+        for sel in await p.locator('.form-select').all():
+            await sel.select_option(index=1)
+        await p.locator('.ui .btn.primary').click()
+        return
+    # Fotos zusammensetzen (.foto-ui)
+    if await p.locator('.foto-ui').count():
+        while await p.locator('.foto-cell.empty').count():
+            await p.locator('.foto-cell.empty').first.click()
         await p.locator('.ui .btn.primary').click()
         return
     # Merkfähigkeit Text Einprägen (reading-box ohne choices)
@@ -271,18 +286,23 @@ async def main():
             await p.screenshot(path=str(OUT / 'at_01b_kv_home_data_1280.png'), full_page=True)
             hist_json = await p.evaluate('localStorage.getItem("et-kv-verlauf")')
 
-            # 2. FaGe-Prüfung (21 aktive Typen + die 4 FaGe-exklusiven Typen)
+            # 2. FaGe-Prüfung (alle 24 aktiven Typen + alle 7 FaGe-exklusiven Typen)
             await p.goto('http://localhost:8768/fage/index.html')
             await p.wait_for_load_state('networkidle')
             fage_acc = await p.evaluate('getComputedStyle(document.documentElement).getPropertyValue("--accent").trim()')
             if fage_acc != '#0b875b':
                 errs.append(f'FaGe accent mismatch: {fage_acc}')
             fage_cards = await p.locator('.task-card').count()
-            if fage_cards != 21:
-                errs.append(f'Expected 21 FaGe cards, got {fage_cards}')
+            if fage_cards != 24:
+                errs.append(f'Expected 24 FaGe cards, got {fage_cards}')
             await p.screenshot(path=str(OUT / 'at_03_fage_home_1280.png'), full_page=True)
+            fage_shots = {
+                'Formulieren': 'at_fb_form.png',
+                'Grundwissen Naturwissenschaften': 'at_fb_nw.png',
+                'Fotos zusammensetzen': 'at_fb_fotos.png',
+            }
             for t in FAGE_EXTRA:
-                await play_type(p, t, 'Stufe 2', errs)
+                await play_type(p, t, 'Stufe 2', errs, shot_name=fage_shots.get(t))
 
             # 3. Handy (375 px, iOS User-Agent)
             ctx_m = await b.new_context(

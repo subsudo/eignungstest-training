@@ -144,10 +144,6 @@ p { margin: 0 0 1rem; }
   position: relative; overflow: hidden; padding: clamp(20px, 3vw, 28px);
   display: flex; flex-direction: column; justify-content: space-between; gap: 22px;
 }
-.job-card::before {
-  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px;
-  background: var(--job-grad, linear-gradient(90deg, var(--accent), var(--accent-hi)));
-}
 .job-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; }
 .job-area { font-size: 12px; font-weight: 500; color: var(--job-c, var(--accent)); }
 .job-count { font-size: 12px; color: var(--grey); font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -158,7 +154,6 @@ p { margin: 0 0 1rem; }
   font-size: 14px; font-weight: 500; color: var(--job-c, var(--accent));
 }
 .job-card.off { opacity: .6; cursor: default; }
-.job-card.off::before { background: #cbd5e1; }
 .job-card.off .job-foot { color: var(--grey); }
 
 /* ---------- Berufs-Übersicht (Atelier Hub) ---------- */
@@ -515,6 +510,41 @@ button.link:hover { color: var(--ink); text-decoration: underline; text-underlin
 .pic-yn { display: flex; gap: 4px; width: 100%; }
 .pic-yn button { flex: 1; padding: 6px 4px; font-size: 12px; font-weight: 500; border-radius: 7px; border: 1px solid var(--line-strong); background: var(--paper); cursor: pointer; }
 .pic-yn button.sel { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+/* Formulieren (Inline-Dropdown im Text) */
+.form-para { font-size: 16px; line-height: 2; margin: 0; }
+.form-select {
+  font: inherit; font-size: 14px; font-weight: 500; padding: 4px 8px; margin: 2px 4px;
+  border: 1.5px solid var(--line-strong); border-radius: 8px; background: var(--paper); color: var(--ink);
+  max-width: 100%;
+}
+.form-select:focus { outline: none; border-color: var(--accent); }
+
+/* Wahrnehmung: Fotos zusammensetzen */
+.foto-top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px; align-items: start; }
+@media (max-width: 640px) { .foto-top { grid-template-columns: 1fr; } }
+.foto-grid { display: grid; gap: 4px; max-width: 390px; background: var(--line); padding: 4px; border-radius: 12px; }
+.foto-cell {
+  position: relative; aspect-ratio: var(--ar, 1); border: 0; padding: 0; border-radius: 8px; overflow: hidden;
+  background: var(--paper); cursor: pointer; display: flex; align-items: center; justify-content: center;
+}
+.foto-cell.empty { border: 1.5px dashed var(--line-strong); background: var(--tint); }
+.foto-cell.empty:hover { border-color: var(--accent); background: var(--accent-soft); }
+.foto-cell.fixed { cursor: default; }
+.foto-piece { width: 100%; height: 100%; }
+.foto-piece svg { width: 100%; height: 100%; display: block; }
+.foto-tag {
+  position: absolute; top: 4px; left: 4px; padding: 1px 6px; border-radius: 5px;
+  background: rgba(15, 23, 42, .78); color: #fff; font-size: 11px; font-weight: 500; font-variant-numeric: tabular-nums;
+}
+.foto-ref-img { width: 140px; border-radius: 10px; overflow: hidden; border: 1px solid var(--line-strong); background: var(--paper); }
+.foto-ref-img svg { width: 100%; height: auto; display: block; }
+.foto-pool { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 8px; max-width: 560px; }
+.foto-tile {
+  position: relative; aspect-ratio: var(--ar, 1); border: 2px solid var(--line-strong); border-radius: 10px;
+  padding: 0; overflow: hidden; background: var(--paper); cursor: pointer;
+}
+.foto-tile.sel { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-ring); }
 
 /* ---------- Rückmeldung ---------- */
 .feedback { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); }

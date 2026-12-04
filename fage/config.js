@@ -1,5 +1,5 @@
 /* Konfiguration: Fachfrau / Fachmann Gesundheit EFZ (FaGe)
-   21 von 24 Aufgabentypen sind bereit; 3 FaGe-spezifische Typen folgen noch. */
+   Alle 24 objektiven Aufgabentypen sind vollständig integriert (inkl. Merkfähigkeit Lernteil -> Abfrage). */
 ET.app({
   id: 'fage',
   titel: 'FaGe Training',
@@ -8,20 +8,21 @@ ET.app({
   einleitung: 'Übe für den Eignungstest als Fachfrau oder Fachmann Gesundheit EFZ.',
   bereiche: [
     { name: 'Merkfähigkeit', typen: ['merk_piktogramme', 'merk_text'] },
-    { name: 'Deutsch', typen: ['de_rechtschreibung', 'de_grammatik', 'de_text', 'de_wortschatz'], geplant: ['Formulieren'] },
+    { name: 'Deutsch', typen: ['de_formulieren', 'de_rechtschreibung', 'de_grammatik', 'de_text', 'de_wortschatz'] },
     { name: 'Organisationsfähigkeit', typen: ['terminplanung'] },
     { name: 'Englisch', typen: ['en_grammatik', 'en_komm', 'en_wortschatz'] },
     { name: 'Vernetztes Denken', typen: ['unternehmen'] },
     { name: 'Kurzzeitgedächtnis', typen: ['farben', 'zeichen'] },
     { name: 'Mathematik', typen: ['schaetzen', 'rechnen'] },
-    { name: 'Naturwissenschaften', geplant: ['Grundwissen Biologie, Chemie, Physik'] },
+    { name: 'Naturwissenschaften', typen: ['naturwissenschaften'] },
     { name: 'Konzentration', typen: ['zahlenreihen', 'koordinaten'] },
     { name: 'Logik', typen: ['verbale', 'figurale', 'numerisch'] },
-    { name: 'Wahrnehmung', typen: ['raeumlich'], geplant: ['Fotos zusammensetzen'] },
+    { name: 'Wahrnehmung', typen: ['fotos', 'raeumlich'] },
   ],
   test: [
     { typ: 'merk_piktogramme', phase: 'learn', aufgaben: 1, sekunden: 60, stufe: 2 },
     { typ: 'merk_text', phase: 'learn', aufgaben: 1, sekunden: 90, stufe: 2 },
+    { typ: 'de_formulieren', aufgaben: 3, sekunden: 150, stufe: 2 },
     { typ: 'de_rechtschreibung', aufgaben: 1, sekunden: 180, stufe: 2 },
     { typ: 'de_grammatik', aufgaben: 1, sekunden: 150, stufe: 2 },
     { typ: 'de_text', aufgaben: 2, sekunden: 210, stufe: 2 },
@@ -35,14 +36,16 @@ ET.app({
     { typ: 'zeichen', aufgaben: 4, sekunden: 90, stufe: 2 },
     { typ: 'schaetzen', aufgaben: 5, sekunden: 150, stufe: 2 },
     { typ: 'rechnen', aufgaben: 4, sekunden: 240, stufe: 2 },
+    { typ: 'naturwissenschaften', aufgaben: 5, sekunden: 150, stufe: 2 },
     { typ: 'zahlenreihen', aufgaben: 3, sekunden: 120, stufe: 2 },
     { typ: 'koordinaten', aufgaben: 2, sekunden: 60, stufe: 2 },
     { typ: 'verbale', aufgaben: 4, sekunden: 120, stufe: 2 },
     { typ: 'figurale', aufgaben: 4, sekunden: 150, stufe: 2 },
     { typ: 'numerisch', aufgaben: 4, sekunden: 180, stufe: 2 },
+    { typ: 'fotos', aufgaben: 1, sekunden: 150, stufe: 2 },
     { typ: 'raeumlich', aufgaben: 4, sekunden: 150, stufe: 2 },
     { typ: 'merk_piktogramme', phase: 'recall', aufgaben: 1, sekunden: 90, stufe: 2 },
     { typ: 'merk_text', phase: 'recall', aufgaben: 1, sekunden: 120, stufe: 2 },
   ],
-  testHinweis: 'Die Zeitlimits sind Schätzwerte. Drei FaGe-spezifische Typen (Formulieren, Naturwissenschaften, Fotos zusammensetzen) folgen noch.',
+  testHinweis: 'Die Zeitlimits sind Schätzwerte zur realistischen Übung. Merkfähigkeit wird am Anfang eingeprägt und am Schluss abgefragt.',
 });

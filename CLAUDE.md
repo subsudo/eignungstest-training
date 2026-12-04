@@ -38,8 +38,9 @@ shared/pwa.js           Hinweis «Zum Home-Bildschirm hinzufügen» (nur mobil)
 shared/fonts/           Inter Tight (OFL), lokal
 kv/index.html           KV-App (Kauffrau / Kaufmann EFZ, Akzent #1f4fd6)
 kv/config.js            KV-Bereiche, Reihenfolge, Testablauf
-fage/index.html         FaGe-App (Fachfrau / Fachmann Gesundheit EFZ, Akzent #00a86b)
-fage/config.js          FaGe-Bereiche, Reihenfolge, Testablauf
+fage/index.html               FaGe-App (Fachfrau / Fachmann Gesundheit EFZ, Akzent #0b875b)
+fage/aufgaben-fage.js         FaGe-spezifische Typen (Naturwissenschaften, Fotos zusammensetzen)
+fage/config.js                FaGe-Bereiche, Reihenfolge, Testablauf
 docs/                   Projektdokumentation (siehe unten)
 tools/robot.py          Automatischer Klicktest mit Playwright
 referenz/               NICHT im Git: Unterordner pro Beruf (referenz/fage/, referenz/kv/)

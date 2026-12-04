@@ -4,13 +4,13 @@
 
 Stufen: 1 = Einstieg, 2 = Testniveau, 3 = schwieriger. Offene Textschreib- und Verhaltensaufgaben ohne eindeutig richtige Lösung werden bewusst weggelassen.
 
-## Status (25 Typen total: KV 21/21 komplett, FaGe 21/24)
+## Status (28 Typen total: KV 21/21 komplett, FaGe 24/24 komplett)
 
 | Bereich | Aufgabentyp | id | KV | FaGe | Status | Datei |
 | --- | --- | --- | --- | --- | --- | --- |
 | Merkfähigkeit | Piktogramme merken (Lernteil + Abfrage) | merk_piktogramme | ja | ja | fertig | `shared/aufgaben-merk.js` |
 | Merkfähigkeit | Text merken (Lernteil + Abfrage) | merk_text | ja | ja | fertig | `shared/aufgaben-merk.js` |
-| Deutsch | Formulieren | – | – | ja | offen | – |
+| Deutsch | Formulieren | de_formulieren | – | ja | fertig | `shared/aufgaben-deutsch.js` |
 | Deutsch | Rechtschreibung | de_rechtschreibung | ja | ja | fertig | `shared/aufgaben-deutsch.js` |
 | Deutsch | Grammatik | de_grammatik | ja | ja | fertig | `shared/aufgaben-deutsch.js` |
 | Deutsch | Textverständnis | de_text | ja | ja | fertig | `shared/aufgaben-deutsch.js` |
@@ -27,12 +27,12 @@ Stufen: 1 = Einstieg, 2 = Testniveau, 3 = schwieriger. Offene Textschreib- und V
 | Kurzzeitgedächtnis | Zeichenkombination | zeichen | – | ja | fertig | `shared/aufgaben-basis.js` |
 | Mathematik | Schätzen | schaetzen | ja | ja | fertig | `shared/aufgaben-basis.js` |
 | Mathematik | Rechnen | rechnen | ja | ja | fertig | `shared/aufgaben-basis.js` |
-| Naturwissenschaften | Grundwissen | – | – | ja | offen | – |
+| Naturwissenschaften | Grundwissen | naturwissenschaften | – | ja | fertig | `fage/aufgaben-fage.js` |
 | Digitale Kompetenzen | Diagramme und IT-Grundlagen | digital | ja | – | fertig | `shared/aufgaben-digital.js` |
 | Konzentration | Zahlenreihen vergleichen | zahlenreihen | ja | ja | fertig | `shared/aufgaben-basis.js` |
 | Konzentration | Koordinaten eingeben | koordinaten | ja | ja | fertig | `shared/aufgaben-basis.js` |
 | Logik | Verbale Analogien | verbale | ja | ja | fertig | `shared/aufgaben-logik.js` |
 | Logik | Figurale Analogien | figurale | ja | ja | fertig | `shared/aufgaben-logik.js` |
 | Logik | Numerische Verarbeitung | numerisch | – | ja | fertig | `shared/aufgaben-basis.js` |
-| Wahrnehmung | Fotos zusammensetzen | – | – | ja | offen | – |
+| Wahrnehmung | Fotos zusammensetzen | fotos | – | ja | fertig | `fage/aufgaben-fage.js` |
 | Wahrnehmung | Räumliches Sehen | raeumlich | – | ja | fertig | `shared/aufgaben-logik.js` |

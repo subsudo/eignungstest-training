@@ -432,5 +432,150 @@
     },
   });
 
-  ET._testDeutsch = { RS_BANK, DE_GRAM_BANK, DE_TEXT_BANK, DE_WORT_BANK };
+  /* =========================================================================
+     5. DEUTSCH: FORMULIEREN (SATZENDEN & KURZTEXT MIT LÜCKEN)
+     ========================================================================= */
+  const DE_FORM_SENTS = {
+    1: [
+      { before: 'Weil es draussen stark regnet, ', after: '.', r: 'nehme ich einen Regenschirm mit', d: ['scheint die heisse Mittagssonne', 'ziehe ich meine Badehose an', 'trocknet die Wäsche sofort draussen'], weg: 'Nach «Weil es stark regnet» folgt eine sinnvolle Folge: einen Regenschirm mitnehmen.' },
+      { before: 'Der Artikel in der Zeitung ', after: '.', r: 'berichtet über neue Lehrstellen', d: ['schwimmt über hohe Berge', 'verhandelt gegen Holztische', 'flüstert durch das Telefonkabel'], weg: 'Ein Zeitungsartikel berichtet inhaltlich über ein Thema.' },
+      { before: '', after: ', gehen wir pünktlich zur Arbeit.', r: 'Nachdem wir gefrühstückt haben', d: ['Obwohl wir noch tief schlafen', 'Weil wir gar keine Stelle haben', 'Trotzdem der Wecker nicht klingelte'], weg: '«Nachdem wir gefrühstückt haben» passt zeitlich und grammatikalisch.' },
+      { before: 'Sie übt jeden Abend zwanzig Minuten, ', after: '.', r: 'damit sie beim Test sicherer wird', d: ['obwohl sie das Ergebnis schon kennt', 'weil sie gar nicht teilnehmen will', 'sondern sie vergisst sofort alles'], weg: '«damit» drückt das sinnvolle Ziel des Übens aus.' },
+    ],
+    2: [
+      { before: '', after: ', habe ich mich gut auf das Gespräch vorbereitet.', r: 'Obwohl ich etwas nervös war', d: ['Weil ich überhaupt keine Lust hatte', 'Trotzdem ich zu spät aufstand', 'Damit ich nichts wissen muss'], weg: '«Obwohl» leitet einen passenden Gegensatz ein (und «trotzdem» ist keine Nebensatz-Konjunktion).' },
+      { before: 'Die Patientin bedankte sich herzlich, ', after: '.', r: 'weil die Pflegefachfrau ihr ruhig alles erklärte', d: ['damit niemand im Zimmer war', 'obwohl sie gar nicht im Spital war', 'bevor das Gespräch jemals stattfand'], weg: 'Nur die Begründung mit «weil» erklärt den Dank sinnvoll.' },
+      { before: 'Da der Zug zehn Minuten Verspätung hatte, ', after: '.', r: 'informierte er den Betrieb sofort telefonisch', d: ['kam er eine halbe Stunde zu früh an', 'blieb der Bahnhof den ganzen Tag leer', 'vergass er den Weg nach Hause'], weg: 'Bei Verspätung ruft man rechtzeitig im Betrieb an.' },
+      { before: 'Die Dokumentation ', after: '.', r: 'fasst die wichtigsten Beobachtungen kurz zusammen', d: ['diskutiert über bunte Vorhänge', 'erfindet beliebige Uhrzeiten', 'verzichtet bewusst auf jeden Inhalt'], weg: 'Eine Dokumentation fasst Beobachtungen knapp und sachlich zusammen.' },
+    ],
+    3: [
+      { before: 'Anstatt sofort eine voreilige Antwort zu geben, ', after: '.', r: 'prüfte sie die Angaben zuerst in aller Ruhe', d: ['entschied sie sich ohne nachzudenken', 'ignorierte sie die gesamte Rückfrage', 'rief sie laut in den leeren Gang'], weg: '«Anstatt» verlangt einen sinnvollen Gegensatz zum voreiligen Handeln.' },
+      { before: '', after: ', konnte das Team den Schichtplan rechtzeitig anpassen.', r: 'Da sich eine Kollegin frühzeitig abmeldete', d: ['Obwohl niemand Bescheid wusste', 'Trotzdem der Plan erst nächste Woche gilt', 'Nachdem alle schon nach Hause gegangen waren'], weg: 'Frühzeitiges Abmelden ist die logische Ursache für eine rechtzeitige Anpassung.' },
+      { before: 'Das neue Hygienekonzept sieht vor, ', after: '.', r: 'dass alle Arbeitsflächen nach jeder Behandlung desinfiziert werden', d: ['weil saubere Hände völlig unwichtig sind', 'obwohl keine Geräte verwendet werden', 'damit möglichst viele Keime entstehen'], weg: 'Nach «sieht vor» folgt ein passender «dass»-Satz mit dem Ziel des Konzepts.' },
+      { before: 'Je genauer man eine Anleitung liest, ', after: '.', r: 'desto seltener unterlaufen einem vermeidbare Fehler', d: ['weil man danach gar nichts mehr versteht', 'obwohl die Zeit schneller vergeht', 'trotzdem bleiben alle Fragen offen'], weg: 'Die zweiteilige Satzform «Je ..., desto ...» verlangt eine passende Folge.' },
+    ],
+  };
+
+  const DE_FORM_TEXTS = {
+    1: {
+      title: 'Ein unerwarteter freier Nachmittag',
+      parts: [
+        { text: 'Am Mittwoch fiel der Kurs wegen einer Reparatur im Schulhaus aus. ' },
+        { gap: 0, r: 'Deshalb', d: ['Obwohl', 'Trotzdem', 'Leider nicht'], weg: '«Deshalb» verbindet Ursache (Kursausfall) und Folge.' },
+        { text: ' hatte ich unerwartet den ganzen Nachmittag frei. Zuerst ' },
+        { gap: 1, r: 'erledigte ich in Ruhe meine Hausaufgaben', d: ['ging ich um Mitternacht ins Bett', 'verpasste ich den ersten Kurs', 'kaufte ich ein Flugzeug'], weg: 'Hausaufgaben erledigen passt sinnvoll zum freien Nachmittag.' },
+        { text: '. Danach rief ich meinen Freund an. ' },
+        { gap: 2, r: 'Gemeinsam fuhren wir mit dem Velo an den See', d: ['Allein blieb ich ohne Fahrrad im Keller', 'Gestern trafen wir uns nächste Woche', 'Deshalb vergassen wir unsere Namen'], weg: 'Nach dem Anruf passt ein gemeinsamer Ausflug an den See.' },
+        { text: '. ' },
+        { gap: 3, r: 'Am Abend', d: ['Am frühen Morgen', 'Letztes Jahr', 'Vor dem Aufstehen'], weg: 'Nach einem Nachmittag am See kehrt man am Abend heim.' },
+        { text: ' kam ich erholt nach Hause.' },
+      ],
+    },
+    2: {
+      title: 'Erster Schnuppertag auf der Abteilung',
+      parts: [
+        { text: 'Am Montagmorgen betrat Lea zum ersten Mal das Alterszentrum. ' },
+        { gap: 0, r: 'Obwohl sie etwas aufgeregt war', d: ['Weil sie den Beruf nicht kennt', 'Trotzdem sie sehr müde blieb', 'Nachdem der Tag vorbei war'], weg: '«Obwohl» zeigt den Gegensatz zur folgenden freundlichen Begrüssung.' },
+        { text: ', fühlte sie sich dank der herzlichen Begrüssung schnell wohl. Zuerst ' },
+        { gap: 1, r: 'zeigte ihr die Berufsbildnerin die wichtigsten Räume', d: ['unterschrieb sie sofort den Rentenvertrag', 'schloss sie alle Türen ab', 'ging sie direkt wieder nach Hause'], weg: 'Am ersten Schnuppertag wird man zuerst durch die Räume geführt.' },
+        { text: '. Am Mittag ass Lea zusammen mit dem Team. ' },
+        { gap: 2, r: 'Dabei konnte sie viele Fragen zur Ausbildung stellen', d: ['Deshalb sprach niemand ein einziges Wort', 'Ohne Hunger kochte sie für hundert Gäste', 'Zuvor vergass sie ihren Rucksack im Zug'], weg: 'Beim gemeinsamen Mittagessen kann man gut Fragen zur Lehre stellen.' },
+        { text: '. ' },
+        { gap: 3, r: 'Am Ende des Tages', d: ['Vor der Begrüssung', 'Mitten in der Nacht', 'Noch vor dem Frühstück'], weg: 'Das positive Fazit folgt am Ende des Tages.' },
+        { text: ' wusste sie, dass ihr dieser Beruf sehr gut gefällt.' },
+      ],
+    },
+    3: {
+      title: 'Zusammenarbeit im Spitalalltag',
+      parts: [
+        { text: 'Auf einer lebhaften Spitalstation ändert sich der Tagesablauf manchmal sehr rasch. ' },
+        { gap: 0, r: 'Aus diesem Grund', d: ['Im Gegensatz dazu', 'Ohne jeden Anlass', 'Trotzdem nicht'], weg: '«Aus diesem Grund» begründet die Wichtigkeit guter Absprachen.' },
+        { text: ' sind klare Absprachen beim Schichtwechsel unverzichtbar. Jede Fachperson ' },
+        { gap: 1, r: 'gibt wichtige Beobachtungen genau an das nächste Team weiter', d: ['behält alle Änderungen vorsichtshalber für sich', 'notiert nur das Wetter vom Vormittag', 'verlässt die Station ohne Übergabe'], weg: 'Eine saubere Übergabe sichert die Betreuung der Patientinnen und Patienten.' },
+        { text: '. ' },
+        { gap: 2, r: 'Dadurch bleiben keine wichtigen Aufgaben liegen', d: ['Obwohl niemand mehr den Überblick hat', 'Weil alle Unterlagen verloren gehen', 'Sondern jede Schicht beginnt bei null'], weg: '«Dadurch» nennt das positive Ergebnis der guten Übergabe.' },
+        { text: '. Wer aufmerksam zuhört und rechtzeitig nachfragt, ' },
+        { gap: 3, r: 'trägt direkt zur Sicherheit der Patientinnen und Patienten bei', d: ['verlängert unnötig jede einzelne Pause', 'vermeidet jede Zusammenarbeit im Team', 'braucht überhaupt keinen Dienstplan mehr'], weg: 'Aufmerksame Kommunikation stärkt direkt die Patientensicherheit.' },
+        { text: '.' },
+      ],
+    },
+  };
+
+  let deFormUsed = { 1: [], 2: [], 3: [] };
+  function pickDeFormSent(lvl) {
+    const bank = DE_FORM_SENTS[lvl] || DE_FORM_SENTS[2];
+    let avail = bank.map((_, i) => i).filter((i) => !deFormUsed[lvl].includes(i));
+    if (!avail.length) { deFormUsed[lvl] = []; avail = bank.map((_, i) => i); }
+    const idx = pick(avail);
+    deFormUsed[lvl].push(idx);
+    return bank[idx];
+  }
+
+  ET.register({
+    id: 'de_formulieren',
+    bereich: 'Deutsch',
+    name: 'Formulieren',
+    kurz: 'Passende Satzteile nach Sinn und Grammatik auswählen.',
+    info: 'Ergänze den Satz oder Kurztext so, dass Grammatik und Inhalt genau zusammenpassen.',
+    anzahl: [3, 5, 8],
+    maxPoints: () => 1,
+    async run(stage, ctx) {
+      /* Etwa jede dritte Aufgabe ist ein 4-Lücken-Kurztext, sonst ein gezielter Satz */
+      const useText = Math.random() < 0.35;
+      if (!useText) {
+        const q = pickDeFormSent(ctx.level);
+        const opts = shuffle([q.r, ...q.d]);
+        const ui = h('div', { class: 'ui' },
+          h('div', { class: 'reading-box' },
+            h('p', { style: 'font-size:18px;font-weight:500;margin:0' },
+              q.before, h('span', { class: 'chat-gap' }, ' [...] '), q.after)));
+        stage.append(ui);
+        const idx = await ET.choose(ui, opts, ctx, 'choices one-col');
+        const ok = opts[idx] === q.r;
+        return {
+          points: ok ? 1 : 0, max: 1,
+          loesung: `<p style="margin:0">Richtig: <strong>${esc(q.before + q.r + q.after)}</strong></p>`,
+          weg: q.weg,
+        };
+      }
+
+      const item = DE_FORM_TEXTS[ctx.level] || DE_FORM_TEXTS[2];
+      const gaps = item.parts.filter((p) => p.gap != null);
+      const ans = Array(gaps.length).fill('');
+      const done = h('button', { type: 'button', class: 'btn primary', disabled: true }, 'Fertig');
+
+      const nodes = item.parts.map((p) => {
+        if (p.text != null) return p.text;
+        const opts = shuffle([p.r, ...p.d]);
+        const sel = h('select', { class: 'form-select', 'aria-label': `Lücke ${p.gap + 1}` },
+          h('option', { value: '' }, 'Auswählen ...'),
+          opts.map((o) => h('option', { value: o }, o)));
+        sel.addEventListener('change', () => {
+          ans[p.gap] = sel.value;
+          done.disabled = ans.includes('');
+        });
+        return sel;
+      });
+
+      stage.append(h('div', { class: 'ui' },
+        h('div', { class: 'reading-box' }, h('h3', {}, item.title), h('p', { class: 'form-para' }, nodes)),
+        h('div', { class: 'btn-row' }, done)));
+      await new Promise((res) => (done.onclick = res));
+
+      let rightCount = 0;
+      const tr = gaps.map((g, i) => {
+        const ok = ans[i] === g.r;
+        if (ok) rightCount++;
+        return `<tr class="${ok ? '' : 'bad'}"><td>Lücke ${i + 1}</td><td><strong>${esc(g.r)}</strong>${ok ? '' : ` (deine Wahl: ${esc(ans[i])})`}</td><td>${ok ? '✓' : '✗'}</td></tr>`;
+      });
+
+      return {
+        points: rightCount === gaps.length ? 1 : 0, max: 1,
+        loesung: `<table class="sol">${tr.join('')}</table>`,
+        weg: gaps.map((g, i) => `Lücke ${i + 1}: ${g.weg}`).join(' '),
+      };
+    },
+  });
+
+  ET._testDeutsch = { RS_BANK, DE_GRAM_BANK, DE_TEXT_BANK, DE_WORT_BANK, DE_FORM_SENTS, DE_FORM_TEXTS };
 })();

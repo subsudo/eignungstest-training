@@ -49,6 +49,12 @@
     { id: 'fahne', name: 'Fahne', d: '<line x1="16" y1="10" x2="16" y2="54" stroke="#0f172a" stroke-width="4.5" stroke-linecap="round"/><polygon points="18,12 52,20 18,32"/>' },
     { id: 'blatt', name: 'Blatt', d: '<path d="M14 50C14 22 32 12 52 12c0 20-10 38-38 38z"/><path d="M14 50L40 24" stroke="#fff" stroke-width="3" stroke-linecap="round"/>' },
     { id: 'musik', name: 'Note', d: '<path d="M24 46V16l24-4v28" fill="none" stroke="#0f172a" stroke-width="4.5"/><circle cx="19" cy="46" r="6"/><circle cx="43" cy="40" r="6"/>' },
+    { id: 'wolke', name: 'Wolke', d: '<path d="M18 46h30a10 10 0 0 0 2-19.8A14 14 0 0 0 23 22a11 11 0 0 0-5 24z"/>' },
+    { id: 'koffer', name: 'Koffer', d: '<rect x="10" y="22" width="44" height="30" rx="4"/><path d="M24 22v-6h16v6" fill="none" stroke="#0f172a" stroke-width="4"/><line x1="10" y1="34" x2="54" y2="34" stroke="#fff" stroke-width="3"/>' },
+    { id: 'velo', name: 'Velo', d: '<circle cx="17" cy="42" r="9" fill="none" stroke="#0f172a" stroke-width="4"/><circle cx="47" cy="42" r="9" fill="none" stroke="#0f172a" stroke-width="4"/><path d="M17 42l12-16h12l6 16M29 26l6 16H17M24 20h10" fill="none" stroke="#0f172a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>' },
+    { id: 'schirm', name: 'Schirm', d: '<path d="M10 34a22 22 0 0 1 44 0z"/><path d="M32 34v16a5 5 0 0 1-10 0" fill="none" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/>' },
+    { id: 'schere', name: 'Schere', d: '<circle cx="18" cy="46" r="7" fill="none" stroke="#0f172a" stroke-width="4"/><circle cx="18" cy="18" r="7" fill="none" stroke="#0f172a" stroke-width="4"/><path d="M24 22l28 20M24 42l28-20" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/>' },
+    { id: 'waage', name: 'Waage', d: '<path d="M32 12v40M18 52h28M14 22h36" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/><path d="M14 22l-6 14h12zM50 22l-6 14h12z"/>' },
   ];
 
   const picSvg = (p) => `<svg viewBox="0 0 64 64" fill="#0f172a" aria-label="${esc(p.name)}">${p.d}</svg>`;
@@ -176,6 +182,16 @@
           { q: 'Wie viele Nachbardörfer werden am Samstag beliefert?', r: 'Drei', d: ['Zwei', 'Vier', 'Fünf'] },
         ],
       },
+      {
+        title: 'Ausflug an den Vierwaldstättersee',
+        text: 'Am 8. September fuhr die Klasse 3b mit dem Dampfschiff von Luzern nach Vitznau. Die Fahrt dauerte genau fünfzig Minuten. Bei der Ankunft besichtigte die Gruppe das alte Depot der Rigibahn und ass danach am Seeufer gemeinsam zu Mittag.',
+        qs: [
+          { q: 'Wohin fuhr das Dampfschiff von Luzern aus?', r: 'Nach Vitznau', d: ['Nach Weggis', 'Nach Brunnen', 'Nach Flüelen'] },
+          { q: 'Wie lange dauerte die Schifffahrt?', r: 'Fünfzig Minuten', d: ['Dreissig Minuten', 'Vierzig Minuten', 'Siebzig Minuten'] },
+          { q: 'Welche Klasse machte den Ausflug?', r: 'Klasse 3b', d: ['Klasse 2a', 'Klasse 3a', 'Klasse 4b'] },
+          { q: 'Was besichtigte die Gruppe nach der Ankunft?', r: 'Das alte Depot der Rigibahn', d: ['Eine Käserei', 'Ein Kunstmuseum', 'Eine Burg'] },
+        ],
+      },
     ],
     2: [
       {
@@ -200,6 +216,17 @@
           { q: 'Wie viel Energie spart das Recycling laut Text etwa?', r: 'Rund 60 Prozent', d: ['Rund 20 Prozent', 'Rund 35 Prozent', 'Rund 90 Prozent'] },
         ],
       },
+      {
+        title: 'Strom aus Wasserkraft',
+        text: 'Die Wasserkraft ist die wichtigste einheimische Stromquelle der Schweiz und deckt fast 60 Prozent des Strombedarfs. Besonders wertvoll sind Speicherseen in den Alpen, weil sie Wasser im Sommer sammeln und im Winter bei Bedarf Strom liefern. Die grösste Staumauer der Schweiz ist die Grande Dixence im Kanton Wallis mit 285 Metern Höhe.',
+        qs: [
+          { q: 'Welchen Anteil am Schweizer Strombedarf deckt die Wasserkraft etwa?', r: 'Fast 60 Prozent', d: ['Etwa 20 Prozent', 'Etwa 35 Prozent', 'Über 90 Prozent'] },
+          { q: 'Wann sammeln die Speicherseen vor allem das Wasser?', r: 'Im Sommer', d: ['Im Winter', 'Im Herbst', 'Nur im Januar'] },
+          { q: 'Wie heisst die grösste Staumauer der Schweiz?', r: 'Grande Dixence', d: ['Grimsel', 'Mauvoisin', 'Contra'] },
+          { q: 'In welchem Kanton liegt sie?', r: 'Im Wallis', d: ['In Graubünden', 'Im Tessin', 'In Bern'] },
+          { q: 'Wie hoch ist diese Staumauer?', r: '285 Meter', d: ['140 Meter', '210 Meter', '360 Meter'] },
+        ],
+      },
     ],
     3: [
       {
@@ -222,6 +249,17 @@
           { q: 'Bei welcher Temperatur wird Kaffee etwa geröstet?', r: 'Bei etwa 200 Grad Celsius', d: ['Bei etwa 80 Grad Celsius', 'Bei etwa 120 Grad Celsius', 'Bei etwa 400 Grad Celsius'] },
           { q: 'Wie viele Aromastoffe entstehen beim Rösten?', r: 'Über 800', d: ['Rund 50', 'Rund 200', 'Über 5\'000'] },
           { q: 'Wie hoch ist der tägliche Verbrauch in der Schweiz laut Text?', r: 'Rund drei Tassen', d: ['Eine Tasse', 'Rund fünf Tassen', 'Rund acht Tassen'] },
+        ],
+      },
+      {
+        title: 'Das gelbe Postauto',
+        text: 'Im Jahr 1906 fuhr in der Schweiz das erste motorisierte Postauto zwischen Bern und Detligen. Zuvor hatten jahrhundertelang Pferdekutschen Briefe und Reisende über die Alpenpässe befördert. Auf engen Bergstrassen ertönt bis heute das berühmte Dreiklanghorn mit den Tönen Cis, E und A. Heute legen die gelben Busse jährlich über 130 Millionen Kilometer zurück.',
+        qs: [
+          { q: 'In welchem Jahr fuhr das erste motorisierte Postauto?', r: '1906', d: ['1886', '1918', '1932'] },
+          { q: 'Welche beiden Orte verband die erste Linie?', r: 'Bern und Detligen', d: ['Zürich und Baden', 'Luzern und Stans', 'Chur und Arosa'] },
+          { q: 'Womit wurden zuvor Post und Reisende über Pässe befördert?', r: 'Mit Pferdekutschen', d: ['Mit Dampfbooten', 'Mit Seilbahnen', 'Mit Velos'] },
+          { q: 'Welche Töne erklingen beim Dreiklanghorn?', r: 'Cis, E und A', d: ['C, F und G', 'D, G und H', 'A, C und F'] },
+          { q: 'Wie viele Kilometer legen die Postautos heute jährlich etwa zurück?', r: 'Über 130 Millionen', d: ['Rund 15 Millionen', 'Rund 50 Millionen', 'Über 500 Millionen'] },
         ],
       },
     ],
