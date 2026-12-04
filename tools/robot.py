@@ -4,6 +4,7 @@ Aufruf: python3 tools/robot.py   (braucht: pip install playwright && playwright 
 Screenshots landen in tools/out/. Am Ende muss ERRORS [] stehen."""
 import asyncio
 import pathlib
+import random
 import re
 import subprocess
 import sys
@@ -15,6 +16,8 @@ OUT = ROOT / 'tools' / 'out'
 OUT.mkdir(exist_ok=True)
 
 TYPES = [
+    'Terminplanung',
+    'Unternehmensgeschichte',
     'Zahlenreihen vergleichen',
     'Koordinaten eingeben',
     'Farbkombination',
@@ -38,6 +41,41 @@ async def check_overflow(p, label, errs):
 async def step(p):
     if await p.locator('.feedback button').count():
         await p.locator('.feedback button').click()
+        return
+    if await p.locator('.tp-cal').count():
+        total = await p.locator('.tp-item').count()
+        for _attempt in range(8):
+            for _ in range(total + 2):
+                done_btn = p.locator('.ui .btn.primary')
+                if not await done_btn.is_disabled():
+                    await done_btn.click()
+                    return
+                before = await p.locator('.tp-item.set').count()
+                slots = await p.locator('button.tp-slot').all()
+                random.shuffle(slots)
+                for sl in slots:
+                    try:
+                        await sl.click(timeout=200)
+                    except Exception:
+                        continue
+                    if await p.locator('.tp-item.set').count() > before:
+                        break
+            if not await p.locator('.ui .btn.primary').is_disabled():
+                await p.locator('.ui .btn.primary').click()
+                return
+            for clr in await p.locator('.tp-clear').all():
+                try:
+                    await clr.click(timeout=200)
+                except Exception:
+                    pass
+        return
+    if await p.locator('.vd-ui').count():
+        sels = await p.locator('.vd-select').all()
+        for idx, sel in enumerate(sels):
+            await sel.select_option(index=idx + 1)
+        for grp in await p.locator('.vd-choices').all():
+            await grp.locator('.choice').first.click()
+        await p.locator('.ui .btn.primary').click()
         return
     if await p.locator('.answer-line input').count():
         await p.fill('.answer-line input', '5')
@@ -208,8 +246,14 @@ async def main():
             await check_overflow(pm, 'mobile-task-zr', errs)
             await pm.screenshot(path=str(OUT / '05_task_zr_375.png'), full_page=True)
 
-            # Neue Phase-3-Typen auf 375 px prüfen
-            for slug, label in [('verbale', 'Verbale Analogien'), ('figurale', 'Figurale Analogien'), ('raeumlich', 'Räumliches Sehen')]:
+            # Neue Phase-3- und Phase-4-Typen auf 375 px prüfen
+            for slug, label in [
+                ('terminplanung', 'Terminplanung'),
+                ('unternehmen', 'Unternehmensgeschichte'),
+                ('verbale', 'Verbale Analogien'),
+                ('figurale', 'Figurale Analogien'),
+                ('raeumlich', 'Räumliches Sehen'),
+            ]:
                 await pm.click('#nav-practice')
                 await pm.locator('.catalog .row .t', has_text=re.compile(f'^{re.escape(label)}$')).first.click()
                 await pm.locator('.seg button', has_text='Stufe 2').click()

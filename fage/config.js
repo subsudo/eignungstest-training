@@ -10,9 +10,9 @@ ET.app({
   bereiche: [
     { name: 'Merkfähigkeit', geplant: ['Piktogramme merken', 'Text merken'] },
     { name: 'Deutsch', geplant: ['Formulieren', 'Rechtschreibung', 'Grammatik', 'Textverständnis', 'Wortschatz'] },
-    { name: 'Organisationsfähigkeit', geplant: ['Terminplanung'] },
+    { name: 'Organisationsfähigkeit', typen: ['terminplanung'] },
     { name: 'Englisch', geplant: ['Grammatik', 'Kommunizieren', 'Wortschatz'] },
-    { name: 'Vernetztes Denken', geplant: ['Unternehmensgeschichte'] },
+    { name: 'Vernetztes Denken', typen: ['unternehmen'] },
     { name: 'Kurzzeitgedächtnis', typen: ['farben', 'zeichen'] },
     { name: 'Mathematik', typen: ['schaetzen', 'rechnen'] },
     { name: 'Naturwissenschaften', geplant: ['Grundwissen Biologie, Chemie, Physik'] },
@@ -21,6 +21,8 @@ ET.app({
     { name: 'Wahrnehmung', typen: ['raeumlich'], geplant: ['Fotos zusammensetzen'] },
   ],
   test: [
+    { typ: 'terminplanung', aufgaben: 1, sekunden: 300, stufe: 2 },
+    { typ: 'unternehmen', aufgaben: 1, sekunden: 240, stufe: 2 },
     { typ: 'farben', aufgaben: 4, sekunden: 120, stufe: 2 },
     { typ: 'zeichen', aufgaben: 5, sekunden: 90, stufe: 2 },
     { typ: 'schaetzen', aufgaben: 6, sekunden: 180, stufe: 2 },

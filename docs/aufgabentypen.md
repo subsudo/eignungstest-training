@@ -15,11 +15,11 @@ Stufen: 1 = Einstieg, 2 = wie im Test, 3 = schwieriger. Der Bereich Textschreibe
 | 2 | Deutsch | Grammatik | – | offen | Textbank |
 | 2 | Deutsch | Textverständnis | – | offen | Textbank |
 | 2 | Deutsch | Wortschatz | – | offen | Textbank |
-| 3 | Organisationsfähigkeit | Terminplanung | – | offen | Generator mit Solver |
+| 3 | Organisationsfähigkeit | Terminplanung | terminplanung | fertig | Generator mit Solver |
 | 4 | Englisch | Grammatik | – | offen | Textbank |
 | 4 | Englisch | Kommunizieren | – | offen | Textbank |
 | 4 | Englisch | Wortschatz | – | offen | Textbank |
-| 5 | Vernetztes Denken | Unternehmensgeschichte | – | offen | Generator |
+| 5 | Vernetztes Denken | Unternehmensgeschichte | unternehmen | fertig | Generator |
 | 6 | Kurzzeitgedächtnis | Farbkombination | farben | fertig | Generator |
 | 6 | Kurzzeitgedächtnis | Zeichenkombination | zeichen | fertig | Generator |
 | 7 | Mathematik | Schätzen | schaetzen | fertig | Generator |

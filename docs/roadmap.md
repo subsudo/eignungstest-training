@@ -3,10 +3,10 @@
 ## Stand (4. Dezember 2026)
 
 - Lauffähige Version online unter https://subsudo.github.io/eignungstest-training/ (GitHub Pages aus `main`, `referenz/` lokal und in `.gitignore`).
-- 10 Aufgabentypen fertig: Farbkombination, Zeichenkombination, Schätzen, Rechnen, Zahlenreihen, Koordinaten, Verbale Analogien, Figurale Analogien, Numerische Verarbeitung, Räumliches Sehen.
+- 12 Aufgabentypen fertig: Terminplanung, Unternehmensgeschichte, Farbkombination, Zeichenkombination, Schätzen, Rechnen, Zahlenreihen, Koordinaten, Verbale Analogien, Figurale Analogien, Numerische Verarbeitung, Räumliches Sehen.
 - Gestaltung «Schweizer Raster» vollständig umgesetzt (`shared/style.css`, `shared/engine.js`, `index.html`, `fage/index.html`, Akzentfarbe aus `fage/config.js`).
 - Web-App-Manifest (`manifest.webmanifest`), App-Symbole (`shared/icon.svg` und PNGs) und mobiler Hinweis «Zum Home-Bildschirm hinzufügen» (`shared/pwa.js`) ergänzt.
-- Mit `tools/robot.py` getestet (alle 10 Typen Stufe 1 und 3, ganze Simulation, Desktop 1280 px und Handy 375 px inkl. iOS-Hinweis und Überlauf-Prüfung, keine Fehler).
+- Mit `tools/robot.py` getestet (alle 12 Typen Stufe 1 und 3, ganze Simulation, Desktop 1280 px und Handy 375 px inkl. iOS-Hinweis und Überlauf-Prüfung, keine Fehler).
 
 ## Phase 1: Gestaltung umsetzen (erledigt)
 
@@ -24,9 +24,9 @@
 
 Figurale Analogien (SVG-Generator), Räumliches Sehen (3D-zu-2D-SVG-Generator mit Verdeckungs- und Eindeutigkeitsprüfung), Verbale Analogien (60 eigene Aufgaben in 3 Stufen) in `shared/aufgaben-logik.js` umgesetzt und in FaGe eingebunden.
 
-## Phase 4: Organisation und Vernetztes Denken
+## Phase 4: Organisation und Vernetztes Denken (erledigt)
 
-Terminplanung mit Solver, Unternehmensgeschichte.
+Terminplanung (Wochenplan Mo bis Fr, 08 bis 17 Uhr, mit Backtracking-Solver für eindeutige Lösungen und Touch-Bedienung ohne Drag and Drop) sowie Unternehmensgeschichte (Generator mit Firmentext, Kennzahlen-Tabelle, Organigramm und 3 Kombinationsfragen) in `shared/aufgaben-org.js` umgesetzt und in FaGe eingebunden.
 
 ## Phase 5: Sprache und Wissen
 
