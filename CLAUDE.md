@@ -25,14 +25,19 @@ Projektverantwortlich: Christoph (Bildung, FuturX Luzern).
 ```
 index.html              Einstiegsseite: Beruf wählen
 shared/engine.js        App-Rahmen: Menü, Lernmodus, Testsimulation, Auswertung, Hilfsfunktionen (ET.*)
-shared/aufgaben-basis.js  Berufsunabhängige Aufgabentypen (Generatoren)
-shared/style.css        Aktueller Stil (Übergang, wird ersetzt)
+shared/aufgaben-basis.js  Berufsunabhängige Aufgabentypen (Kurzzeit, Mathe, Konzentration, Numerisch)
+shared/aufgaben-logik.js  Logik & Wahrnehmung (Verbale/Figurale Analogien, Räumliches Sehen)
+shared/aufgaben-org.js    Organisation & Vernetztes Denken (Terminplanung, Unternehmensgeschichte)
+shared/style.css        Gestaltung «Schweizer Raster»
+shared/pwa.js           Hinweis «Zum Home-Bildschirm hinzufügen» (nur mobil)
 shared/fonts/           Inter Tight (OFL), lokal
-fage/index.html         FaGe-App, lädt engine, Aufgaben, config
-fage/config.js          Bereiche, Reihenfolge, Testablauf mit Zeitlimits, Akzentfarbe
+kv/index.html           KV-App (Kauffrau / Kaufmann EFZ, Akzent #1f4fd6)
+kv/config.js            KV-Bereiche, Reihenfolge, Testablauf
+fage/index.html         FaGe-App (Fachfrau / Fachmann Gesundheit EFZ, Akzent #00a86b)
+fage/config.js          FaGe-Bereiche, Reihenfolge, Testablauf
 docs/                   Projektdokumentation (siehe unten)
 tools/robot.py          Automatischer Klicktest mit Playwright
-referenz/               NICHT im Git: Screenshots und Protokoll des Originaltests
+referenz/               NICHT im Git: Unterordner pro Beruf (referenz/fage/, referenz/kv/)
 ```
 
 Ein neuer Beruf = neuer Ordner mit `index.html` und `config.js`. Allgemeine Aufgabentypen kommen in `shared/`, berufsspezifische Inhalte (z.B. Fachwortschatz, Naturwissenschaften) in eine eigene Datei im Berufsordner.

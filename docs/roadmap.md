@@ -28,9 +28,9 @@ Figurale Analogien (SVG-Generator), Räumliches Sehen (3D-zu-2D-SVG-Generator mi
 
 Terminplanung (Wochenplan Mo bis Fr, 08 bis 17 Uhr, mit Backtracking-Solver für eindeutige Lösungen und Touch-Bedienung ohne Drag and Drop) sowie Unternehmensgeschichte (Generator mit Firmentext, Kennzahlen-Tabelle, Organigramm und 3 Kombinationsfragen) in `shared/aufgaben-org.js` umgesetzt und in FaGe eingebunden.
 
-## Phase 5: Sprache und Wissen
+## Phase 5: Kaufmännische Berufe (KV) vorziehen + Sprache und Wissen
 
-Deutsch (5 Typen), Englisch (3 Typen), Naturwissenschaften, Merkfähigkeit mit Lernteil und Abfrage. Aufgabenbanken als JSON-Dateien im Berufsordner oder in `shared/`, von Christoph fachlich prüfen lassen.
+KV-App (`kv/index.html`, `kv/config.js`, Akzentfarbe `#1f4fd6`) ist vorbereitet und teilt die 12 allgemeinen Aufgabentypen mit FaGe. Sobald die Unterlagen in `referenz/kv/` liegen: KV-spezifische Aufgabentypen und gemeinsame Sprach-/Wissenstypen (Deutsch, Englisch, Merkfähigkeit, KV-Spezifisches) zuerst umsetzen, danach FaGe-spezifische Typen (Naturwissenschaften) ergänzen. Aufgabenbanken als JSON/JS-Dateien in `shared/` oder im jeweiligen Berufsordner, von Christoph fachlich prüfen lassen.
 
 ## Phase 6: Druck und weitere Berufe
 
