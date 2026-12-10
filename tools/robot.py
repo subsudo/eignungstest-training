@@ -1,6 +1,7 @@
 """Automatischer Klicktest (Atelier-Design):
 - Prüft Einstiegsseite, alle 21 KV-Aufgabentypen (Stufe 1 & 3) und die komplette 23-teilige KV-Testsimulation
-- Prüft FaGe-Startseite (21 aktive Typen) und die 4 FaGe-spezifischen Typen
+- Prüft Merkfähigkeit mit Pause (Countdown, überspringen, Abfrage einzeln)
+- Prüft FaGe-Startseite (24 Typen) und die 7 FaGe-spezifischen Typen
 - Prüft Computer (1280 px) und Handy (375 px, iPhone-UA inkl. Home-Bildschirm-Hinweis & Überlauf)
 Aufruf: python3 tools/robot.py
 Screenshots landen in tools/out/. Am Ende muss ERRORS [] stehen."""
@@ -64,7 +65,16 @@ async def step(p):
     if await p.locator('.feedback button').count():
         await p.locator('.feedback button').click()
         return
-    # Merkfähigkeit: Einpräge-Phase («Ich habe ...» oder «Weiter»)
+    # Merkfähigkeit Abfrage: ein Piktogramm nach dem anderen
+    if await p.locator('.pic-single').count():
+        await p.locator('.pic-single .pic-yn button').first.click()
+        return
+    # Rechtschreibung: Zeile für Zeile
+    if await p.locator('.rs-current').count():
+        await p.locator('.ok-toggle').first.click()
+        await p.locator('.ui .btn.primary').click()
+        return
+    # Merkfähigkeit: Einpräge-Phase («Fertig eingeprägt» oder «Weiter»)
     if await p.locator('.pic-grid').count() and not await p.locator('.pic-yn').count():
         await p.locator('.ui .btn.primary').click()
         return
@@ -262,6 +272,22 @@ async def main():
                     sn = shots.get(t) if lvl == 'Stufe 3' else None
                     await play_type(p, t, lvl, errs, shot_name=sn)
 
+            # Merkfähigkeit mit eingestellter Pause (10 Min.): Countdown erscheint, überspringen, Abfrage folgt
+            await p.click('#nav-home')
+            await p.locator('.task-card .task-title', has_text=re.compile('^Piktogramme merken$')).first.click()
+            await p.locator('.seg button', has_text='10 Min.').click()
+            await p.screenshot(path=str(OUT / 'at_merk_setup_1280.png'), full_page=True)
+            await p.click("text=Los geht's")
+            await p.locator('.ui .btn.primary', has_text='Fertig eingeprägt').click()
+            await p.wait_for_selector('.pause-clock')
+            clock = await p.locator('.pause-clock').inner_text()
+            if not clock.startswith(('10:00', '9:5')):
+                errs.append(f'Pause clock unexpected: {clock}')
+            await p.screenshot(path=str(OUT / 'at_merk_pause_1280.png'), full_page=True)
+            await p.click('text=Pause überspringen')
+            await p.wait_for_selector('.pic-single')
+            await p.screenshot(path=str(OUT / 'at_merk_single_1280.png'), full_page=True)
+
             # Komplette 23-teilige KV-Testsimulation (inkl. Merkfähigkeit Lernteil -> Abfrage)
             await p.click('#nav-sim')
             await p.screenshot(path=str(OUT / 'at_02_kv_sim_intro_1280.png'), full_page=True)
@@ -337,6 +363,8 @@ async def main():
                 ('digital', 'Diagramme und IT-Grundlagen'),
                 ('fr_wort', 'Wortschatz (Französisch)'),
                 ('merk_pic', 'Piktogramme merken'),
+                ('fr_gram', 'Grammatik (Französisch)'),
+                ('en_gram', 'Grammatik (Englisch)'),
             ]:
                 await pm.click('#nav-home')
                 await pm.locator('.task-card .task-title', has_text=re.compile(f'^{re.escape(label)}$')).first.click()

@@ -107,6 +107,26 @@
       };
     });
 
+  /* Wartezeit mit sichtbarem Countdown (z.B. Pause zwischen Einprägen und Abfrage).
+     Läuft nach der Uhr, nicht nach Timer-Ticks, damit sie auch im Hintergrund stimmt. */
+  ET.pause = async (stage, ctx, minutes, text) => {
+    const end = Date.now() + minutes * 60000;
+    const clock = h('div', { class: 'pause-clock num' }, `${minutes}:00`);
+    let skip = false;
+    const skipBtn = h('button', { type: 'button', class: 'btn', onclick: () => { skip = true; } }, 'Pause überspringen');
+    stage.replaceChildren(h('div', { class: 'ui pause-ui' },
+      h('p', { class: 'kicker' }, 'Pause'),
+      h('p', { class: 'muted' }, text || 'Die Abfrage startet automatisch, wenn die Zeit abgelaufen ist.'),
+      clock,
+      h('div', { class: 'btn-row' }, skipBtn)));
+    for (;;) {
+      const left = Math.max(0, Math.ceil((end - Date.now()) / 1000));
+      clock.textContent = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`;
+      if (!left || skip) break;
+      await ctx.wait(250);
+    }
+  };
+
   /* Mehrfachauswahl (1 bis 2 richtige Aussagen, z.B. Textverständnis, Digitale Kompetenzen) */
   ET.multiChoose = (container, labels, ctx) =>
     new Promise((res) => {
@@ -143,18 +163,22 @@
 
   /* Wiederverwendbarer Grammatik-Block (Deutsch, Englisch, Französisch):
      items = [{ before, prefill, after, answer (string oder null für korrekt), exactCase, weg }] */
-  ET.grammarSet = async (stage, items, ctx) => {
+  ET.grammarSet = async (stage, items, ctx, opts = {}) => {
     const state = items.map((it) => ({ val: it.prefill || '', ok: false }));
     const done = h('button', { type: 'button', class: 'btn primary', disabled: true }, 'Fertig');
     const checkReady = () => {
       done.disabled = !state.every((s, i) => s.ok || (s.val.trim() !== '' && s.val.trim() !== (items[i].prefill || '')));
     };
+    let lastInp = null;
 
     const rows = items.map((it, idx) => {
       const inp = h('input', {
-        type: 'text', class: 'gram-inline', autocomplete: 'off', spellcheck: 'false',
+        type: 'text', class: 'gram-inline', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false',
         value: it.prefill || '', 'aria-label': `Lücke ${idx + 1}`,
       });
+      lastInp = lastInp || inp;
+      inp.addEventListener('focus', () => { lastInp = inp; });
+      inp.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !done.disabled) { e.preventDefault(); done.click(); } });
       const okBtn = h('button', { type: 'button', class: 'ok-toggle' }, 'korrekt');
       inp.addEventListener('input', () => {
         state[idx].val = inp.value;
@@ -169,11 +193,29 @@
         checkReady();
       });
       return h('div', { class: 'lang-row' },
-        h('div', { class: 'lang-sent' }, it.before, inp, it.after),
+        h('div', { class: 'lang-sent' }, it.before, inp, it.hint ? h('span', { class: 'gram-hint' }, `(${it.hint})`) : null, it.after),
         h('div', { class: 'lang-controls' }, okBtn));
     });
 
-    stage.append(h('div', { class: 'ui' }, h('div', { class: 'lang-list' }, rows), h('div', { class: 'btn-row' }, done)));
+    /* Tasten für Akzente (Französisch), fügen das Zeichen ins zuletzt benutzte Feld ein */
+    const accents = opts.accents
+      ? h('div', { class: 'accent-keys', 'aria-label': 'Sonderzeichen' }, opts.accents.map((ch) =>
+          h('button', {
+            type: 'button',
+            onmousedown: (e) => e.preventDefault(),
+            onclick: () => {
+              if (!lastInp || lastInp.disabled) return;
+              const a = lastInp.selectionStart ?? lastInp.value.length, b = lastInp.selectionEnd ?? a;
+              lastInp.value = lastInp.value.slice(0, a) + ch + lastInp.value.slice(b);
+              lastInp.focus();
+              lastInp.setSelectionRange(a + ch.length, a + ch.length);
+              lastInp.dispatchEvent(new Event('input'));
+            },
+          }, ch)))
+      : null;
+
+    stage.append(h('div', { class: 'ui' }, h('div', { class: 'lang-list' }, rows), accents, h('div', { class: 'btn-row' }, done)));
+    if (opts.focus && lastInp) setTimeout(() => lastInp.focus(), 50);
     await new Promise((res) => (done.onclick = res));
 
     let pts = 0;
@@ -384,6 +426,10 @@
       let level = initialLevel;
       const counts = t.anzahl || [5, 10, 20];
       let count = counts[0];
+      /* Zusätzliche Einstellungen eines Aufgabentyps, z.B. Pause bei Merkfähigkeit:
+         t.optionen = [{ key, titel, werte: [{ v, l, d }] }], erster Wert ist Standard */
+      const opt = {};
+      (t.optionen || []).forEach((o) => { opt[o.key] = o.werte[0].v; });
       const seg = (items, get, set) => {
         const el = h('div', { class: 'seg' });
         const draw = () => el.replaceChildren(...items.map((it) =>
@@ -404,11 +450,17 @@
               h('div', {},
                 h('h2', {}, 'Schwierigkeit'),
                 seg(LEVELS.map((l) => ({ v: l.n, l: l.t, d: l.d })), () => level, (v) => { level = v; activeLevel = v; })),
-              h('div', {},
-                h('h2', {}, 'Anzahl Aufgaben'),
-                seg(counts.map((c) => ({ v: c, l: String(c), d: c === 1 ? 'Aufgabe' : 'Aufgaben' })), () => count, (v) => (count = v)))),
+              counts.length > 1
+                ? h('div', {},
+                    h('h2', {}, 'Anzahl Aufgaben'),
+                    seg(counts.map((c) => ({ v: c, l: String(c), d: c === 1 ? 'Aufgabe' : 'Aufgaben' })), () => count, (v) => (count = v)))
+                : null,
+              (t.optionen || []).map((o) =>
+                h('div', { class: 'setup-wide' },
+                  h('h2', {}, o.titel),
+                  seg(o.werte, () => opt[o.key], (v) => (opt[o.key] = v))))),
             h('div', { class: 'btn-row' },
-              h('button', { type: 'button', class: 'btn primary', onclick: () => practice(t, level, count) }, 'Los geht\'s')))));
+              h('button', { type: 'button', class: 'btn primary', onclick: () => practice(t, level, count, opt) }, 'Los geht\'s')))));
     }
 
     /* Rückmeldung im Lernmodus */
@@ -432,14 +484,14 @@
     }
 
     /* Lernmodus */
-    async function practice(t, level, count) {
+    async function practice(t, level, count, opt = {}) {
       setNavActive('nav-home');
       stop();
       let pts = 0, max = 0;
       const token = {};
       practice.token = token;
       for (let i = 0; i < count; i++) {
-        const ctx = makeCtx(level, 'lernen');
+        const ctx = makeCtx(level, 'lernen', { opt });
         current = ctx;
         const stage = h('div', { class: 'card stage' });
         const pctProg = Math.round(((i + 1) / count) * 100);
@@ -469,8 +521,8 @@
               h('span', { class: 'n' }, v + ' %'),
               h('span', { class: 'u' }, `${pts} von ${max} Punkten`)),
             h('div', { class: 'btn-row' },
-              h('button', { type: 'button', class: 'btn primary', onclick: () => practice(t, level, count) }, 'Nochmals üben'),
-              level < 3 ? h('button', { type: 'button', class: 'btn', onclick: () => practice(t, level + 1, count) }, `Stufe ${level + 1} probieren`) : null,
+              h('button', { type: 'button', class: 'btn primary', onclick: () => practice(t, level, count, opt) }, 'Nochmals üben'),
+              level < 3 ? h('button', { type: 'button', class: 'btn', onclick: () => practice(t, level + 1, count, opt) }, `Stufe ${level + 1} probieren`) : null,
               h('button', { type: 'button', class: 'btn', onclick: home }, 'Zur Übersicht')))));
     }
 
@@ -568,7 +620,9 @@
             timeout,
           ]);
           if (aborted || runTest.token !== token) { clearTimeout(tmr); clearInterval(tick); return; }
-          if (!r) break;
+          /* Lange Aufgaben (z.B. 14 Zeilen Rechtschreibung) melden ihren Zwischenstand über ctx.partial,
+             damit bei Zeitablauf die schon gelösten Teile zählen. */
+          if (!r) { pts += (ctx.partial && ctx.partial.points) || 0; break; }
           pts += r.points || 0;
           done++;
         }

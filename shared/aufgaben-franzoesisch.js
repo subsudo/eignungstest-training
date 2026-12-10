@@ -8,69 +8,119 @@
   const { h, pick, shuffle, esc } = ET;
 
   /* =========================================================================
-     1. FRANZÖSISCH: GRAMMATIK
+     1. FRANZÖSISCH: GRAMMATIK (EIN SATZ MIT EINER LÜCKE PRO AUFGABE)
+     Format wie im Test: Gesucht sind vor allem kurze Wörter (Präpositionen, Konjunktionen,
+     z.B. «et», «avec»). Das deutsche Wort steht in Klammern, damit die Lösung eindeutig ist.
+     Vereinzelt muss eine vorgegebene Form angepasst werden (weiblich: -e anhängen) oder sie
+     stimmt schon («korrekt»).
+     Schreibweise: s = Satz mit ___, r = Lösung (String, Liste oder null = korrekt),
+     de = deutscher Hinweis, pre = vorgegebenes Wort.
      ========================================================================= */
-  const FR_GRAM_BANK = {
+  const FR_GAP_BANK = {
     1: [
-      { before: 'Je bois un verre ', prefill: 'du', after: ' lait chaque matin.', answer: 'de', exactCase: false, weg: 'Nach Mengenangaben (un verre) steht immer «de» ohne Artikel.' },
-      { before: 'Nous ', prefill: 'avons', after: ' une réunion à dix heures.', answer: null, exactCase: false, weg: '«Nous avons» (wir haben) ist korrekt.' },
-      { before: 'C\'est une ', prefill: 'grand', after: ' entreprise à Genève.', answer: 'grande', exactCase: false, weg: '«entreprise» ist weiblich, also braucht das Adjektiv ein -e: grande.' },
-      { before: 'Il ', prefill: 'habitent', after: ' près de la gare.', answer: 'habite', exactCase: false, weg: '3. Person Singular (il): habite.' },
-      { before: 'Tu ', prefill: '', after: ' très bien français.', answer: 'parles', exactCase: false, weg: '2. Person Singular von parler: tu parles.' },
-      { before: 'J\'ai ', prefill: 'mangé', after: ' une pomme à midi.', answer: null, exactCase: false, weg: 'Passé composé mit avoir: j\'ai mangé stimmt.' },
-      { before: 'Elle va ', prefill: 'au', after: ' banque après le travail.', answer: ['à la', 'a la'], exactCase: false, weg: '«la banque» ist weiblich: à la banque.' },
-      { before: 'Les clients ', prefill: 'est', after: ' très satisfaits.', answer: 'sont', exactCase: false, weg: 'Plural (les clients): sont.' },
-      { before: 'Nous ', prefill: 'allons', after: ' au bureau en train.', answer: null, exactCase: false, weg: '«Nous allons» ist korrekt.' },
-      { before: 'Il a beaucoup ', prefill: 'des', after: ' travail cette semaine.', answer: 'de', exactCase: false, weg: 'Nach «beaucoup» steht immer «de» (nie «des»).' },
+      { s: 'J\'aime le thé ___ le café.', de: 'und', r: 'et', weg: '«und» heisst auf Französisch «et».' },
+      { s: 'Tu prends le bus ___ le train ?', de: 'oder', r: 'ou', weg: '«oder» heisst «ou» (ohne Akzent). «où» mit Akzent heisst «wo».' },
+      { s: 'Il est fatigué, ___ il travaille encore.', de: 'aber', r: 'mais', weg: '«aber» heisst «mais».' },
+      { s: 'Je vais au cinéma ___ mon frère.', de: 'mit', r: 'avec', weg: '«mit» heisst «avec».' },
+      { s: 'Les clés sont ___ mon sac.', de: 'in', r: 'dans', weg: '«in» (in etwas drin) heisst «dans».' },
+      { s: 'Le livre est ___ la table.', de: 'auf', r: 'sur', weg: '«auf» heisst «sur».' },
+      { s: 'Le chat dort ___ le lit.', de: 'unter', r: 'sous', weg: '«unter» heisst «sous».' },
+      { s: 'Ce cadeau est ___ toi.', de: 'für', r: 'pour', weg: '«für» heisst «pour».' },
+      { s: 'Ce soir, nous mangeons ___ nos grands-parents.', de: 'bei', r: 'chez', weg: '«bei jemandem (zu Hause)» heisst «chez».' },
+      { s: 'J\'habite ___ Lausanne.', de: 'in', r: 'à', weg: 'Vor Städten steht «à»: à Lausanne.' },
+      { s: 'Nous habitons ___ Suisse.', de: 'in', r: 'en', weg: 'Vor weiblichen Ländern steht «en»: en Suisse.' },
+      { s: 'Je bois mon café ___ sucre.', de: 'ohne', r: 'sans', weg: '«ohne» heisst «sans».' },
+      { s: 'Le bus s\'arrête ___ l\'école.', de: 'vor', r: 'devant', weg: '«vor» (Ort) heisst «devant».' },
+      { s: 'C\'est le vélo ___ Marc.', de: 'von', r: 'de', weg: 'Besitz «von» heisst «de»: le vélo de Marc.' },
+      { s: 'Le jardin est ___ la maison.', de: 'hinter', r: 'derrière', weg: '«hinter» heisst «derrière».' },
+      { s: 'J\'écris la lettre ___ un stylo bleu.', de: 'mit', r: 'avec', weg: '«mit» heisst «avec».' },
+      { s: 'Il travaille le lundi ___ le mardi.', de: 'und', r: 'et', weg: '«und» heisst «et».' },
+      { s: 'Tu viens ___ nous au parc ?', de: 'mit', r: 'avec', weg: '«mit» heisst «avec».' },
+      { s: 'Ma sœur est très ___.', pre: 'petit', r: 'petite', weg: '«ma sœur» ist weiblich, darum hängt man ein -e an: petite.' },
+      { s: 'La salle de classe est ___.', pre: 'grand', r: 'grande', weg: '«la salle» ist weiblich: grande.' },
+      { s: 'Anna est ___ de son travail.', pre: 'content', r: 'contente', weg: 'Anna ist weiblich: contente.' },
+      { s: 'Le magasin est ___ le dimanche.', pre: 'fermé', r: null, weg: '«le magasin» ist männlich, «fermé» stimmt.' },
+      { s: 'Mon ami est ___ aujourd\'hui.', pre: 'malade', r: null, weg: '«malade» endet schon auf -e und bleibt gleich. Der Satz ist korrekt.' },
     ],
     2: [
-      { before: 'Hier, Marie est ', prefill: 'allé', after: ' chez le médecin.', answer: 'allée', exactCase: false, weg: 'Im Passé composé mit «être» wird das Partizip an das weibliche Subjekt (Marie) angeglichen: allée.' },
-      { before: 'Nous ', prefill: 'avons', after: ' partis tôt ce matin.', answer: 'sommes', exactCase: false, weg: '«partir» bildet das Passé composé mit «être»: Nous sommes partis.' },
-      { before: 'Mes collègues s\'', prefill: 'appelle', after: ' Léa et Marc.', answer: 'appellent', exactCase: false, weg: '3. Person Plural (ils/elles): s\'appellent.' },
-      { before: 'Hier soir, je me ', prefill: 'ai', after: ' couché à vingt-deux heures.', answer: 'suis', exactCase: false, weg: 'Reflexive Verben (se coucher) bilden das Passé composé immer mit «être»: je me suis couché.' },
-      { before: 'Elle a ', prefill: 'envoyé', after: ' le message ce matin.', answer: null, exactCase: false, weg: 'Mit «avoir» und nachgestelltem Objekt bleibt «envoyé» unverändert.' },
-      { before: 'Quelle est ta saison ', prefill: 'préféré', after: ' ?', answer: 'préférée', exactCase: false, weg: '«la saison» ist weiblich: préférée.' },
-      { before: 'Il n\'a pas ', prefill: 'un', after: ' ordinateur portable.', answer: 'd\'', exactCase: false, weg: 'Nach der Verneinung «ne ... pas» wird «un» zu «de» bzw. vor Vokal zu «d\'».' },
-      { before: 'Nous avons ', prefill: 'travaillé', after: ' ensemble sur ce projet.', answer: null, exactCase: false, weg: '«Nous avons travaillé» ist korrekt.' },
-      { before: 'Ils ', prefill: 'faisons', after: ' une pause café.', answer: 'font', exactCase: false, weg: '3. Person Plural von faire: ils font.' },
-      { before: 'Vous ', prefill: 'êtes', after: ' arrivés à l\'heure.', answer: null, exactCase: false, weg: '«Vous êtes arrivés» stimmt.' },
+      { s: 'Je reste à la maison ___ je suis malade.', de: 'weil', r: 'parce que', weg: '«weil» heisst «parce que».' },
+      { s: 'Il fait froid, ___ je mets un pull.', de: 'also', r: 'donc', weg: '«also / deshalb» heisst «donc».' },
+      { s: 'Il pleuvait ___ je suis sorti.', de: 'als', r: ['quand', 'lorsque'], weg: '«als» (zeitlich) heisst «quand» oder «lorsque».' },
+      { s: 'Je viendrai ___ j\'ai le temps.', de: 'falls', r: 'si', weg: '«falls / wenn» (Bedingung) heisst «si».' },
+      { s: 'J\'ai dormi ___ le film.', de: 'während', r: 'pendant', weg: '«während» heisst «pendant».' },
+      { s: 'J\'habite ici ___ trois ans.', de: 'seit', r: 'depuis', weg: '«seit» heisst «depuis».' },
+      { s: 'Lave-toi les mains ___ le repas.', de: 'vor', r: 'avant', weg: '«vor» (zeitlich) heisst «avant». «devant» ist nur für Orte.' },
+      { s: 'On boit un café ___ la réunion.', de: 'nach', r: 'après', weg: '«nach» (zeitlich) heisst «après».' },
+      { s: 'Le bureau est ___ la poste et la banque.', de: 'zwischen', r: 'entre', weg: '«zwischen» heisst «entre».' },
+      { s: 'Elle travaille ___ infirmière.', de: 'als', r: 'comme', weg: '«als» (Beruf, Rolle) heisst «comme».' },
+      { s: 'Le matin, je vais ___ bureau en tram.', de: 'ins', r: 'au', weg: 'à + le wird zu «au»: au bureau.' },
+      { s: 'Nous parlons ___ problèmes du client.', de: 'über die', r: 'des', weg: 'parler de + les wird zu «des».' },
+      { s: 'Il revient ___ marché avec des légumes.', de: 'vom', r: 'du', weg: 'de + le wird zu «du»: du marché.' },
+      { s: 'Elle donne les documents ___ collègues.', de: 'den', r: 'aux', weg: 'à + les wird zu «aux»: aux collègues.' },
+      { s: 'Je téléphone ___ ma cheffe.', de: 'an', r: 'à', weg: 'Man sagt «téléphoner à quelqu\'un».' },
+      { s: 'Nous partons ___ vacances demain.', de: 'in die', r: 'en', weg: 'Feste Wendung: partir en vacances.' },
+      { s: 'Cet après-midi, je vais ___ le médecin.', de: 'zum', r: 'chez', weg: 'Zu einer Person gehen: «chez» (chez le médecin).' },
+      { s: 'Il n\'est pas venu, ___ il était malade.', de: 'denn', r: 'car', weg: '«denn» heisst «car».' },
+      { s: 'Je prends un sandwich ___ une salade ?', de: 'oder', r: 'ou', weg: '«oder» heisst «ou».' },
+      { s: 'Hier, Léa est ___ à Genève.', pre: 'allé', r: 'allée', weg: 'Mit «être» wird das Partizip an das Subjekt angepasst. Léa ist weiblich: allée.' },
+      { s: 'Ma collègue est très ___ ce soir.', pre: 'fatigué', r: 'fatiguée', weg: '«ma collègue» ist weiblich: fatiguée.' },
+      { s: 'C\'est une ___ idée.', pre: 'bon', r: 'bonne', weg: '«une idée» ist weiblich: bonne (mit doppeltem n).' },
+      { s: 'Paul est ___ ce matin.', pre: 'arrivé', r: null, weg: 'Paul ist männlich, «arrivé» stimmt.' },
     ],
     3: [
-      { before: 'La lettre que j\'ai ', prefill: 'écrit', after: ' est sur ton bureau.', answer: 'écrite', exactCase: false, weg: 'Vorangestelltes direktes Objekt (la lettre, weiblich): Partizip wird angeglichen -> écrite.' },
-      { before: 'Je cherche une personne ', prefill: 'que', after: ' parle bien allemand.', answer: 'qui', exactCase: false, weg: 'Als Subjekt im Relativsatz verwendet man immer «qui».' },
-      { before: 'Si j\'', prefill: 'ai', after: ' le temps, je viendrais avec vous.', answer: 'avais', exactCase: false, weg: 'Si + Imparfait (avais) passt zum Conditionnel (viendrais).' },
-      { before: 'Il faut que tu ', prefill: 'fais', after: ' attention aux chiffres.', answer: 'fasses', exactCase: false, weg: 'Nach «il faut que» steht der Subjonctif: fasses.' },
-      { before: 'Nous nous sommes ', prefill: 'rencontrés', after: ' devant la gare.', answer: null, exactCase: false, weg: 'Passé composé von se rencontrer im Plural: rencontrés ist korrekt.' },
-      { before: 'Ce dossier est plus important ', prefill: 'de', after: ' l\'autre.', answer: 'que', exactCase: false, weg: 'Vergleich mit «plus ... que»: que.' },
-      { before: 'Elles sont ', prefill: 'revenu', after: ' de vacances lundi.', answer: 'revenues', exactCase: false, weg: 'Mit «être» an «elles» (weiblich Plural) angleichen: revenues.' },
-      { before: 'Je lui ', prefill: 'ai', after: ' téléphoné hier après-midi.', answer: null, exactCase: false, weg: '«téléphoner à quelqu\'un» -> lui, mit avoir: ai ist korrekt.' },
-      { before: 'Il s\'intéresse ', prefill: 'de', after: ' l\'économie suisse.', answer: 'à', exactCase: false, weg: 'Feste Verbindung: s\'intéresser à.' },
-      { before: 'Avant de ', prefill: 'partir', after: ', vérifie la porte.', answer: null, exactCase: false, weg: 'Nach «avant de» steht der Infinitiv: partir ist korrekt.' },
+      { s: 'Il a réussi l\'examen, ___ il n\'a pas beaucoup étudié.', de: 'dennoch', r: ['pourtant', 'cependant'], weg: '«dennoch / trotzdem» heisst «pourtant» oder «cependant».' },
+      { s: 'Nous sommes sortis ___ la pluie.', de: 'trotz', r: 'malgré', weg: '«trotz» heisst «malgré».' },
+      { s: '___ il est malade, il reste au lit.', de: 'Da', r: ['puisque', 'comme'], weg: '«da» (Grund) heisst «puisque» oder «comme».' },
+      { s: 'Tout le monde est venu ___ Marc.', de: 'ausser', r: 'sauf', weg: '«ausser» heisst «sauf».' },
+      { s: 'Elle a trouvé son dossier ___ les autres papiers.', de: 'unter', r: 'parmi', weg: '«unter» im Sinn von «inmitten von» heisst «parmi».' },
+      { s: 'C\'est le collègue ___ je t\'ai parlé.', de: 'von dem', r: 'dont', weg: 'Bei «parler de» braucht der Relativsatz «dont».' },
+      { s: 'Tu vas à Berne ? Oui, j\'___ vais demain.', de: 'dorthin', r: 'y', weg: '«y» ersetzt einen Ort (à Berne): j\'y vais.' },
+      { s: 'Tu as des questions ? Oui, j\'___ ai deux.', de: 'davon', r: 'en', weg: '«en» ersetzt eine Menge (des questions): j\'en ai deux.' },
+      { s: 'Ma sœur aime le sport, ___ mon frère préfère lire.', de: 'während', r: ['tandis que', 'alors que'], weg: '«während» (Gegensatz) heisst «tandis que» oder «alors que».' },
+      { s: '___ il est arrivé, la réunion avait déjà commencé.', de: 'Als', r: ['lorsque', 'quand'], weg: '«als» (zeitlich) heisst «lorsque» oder «quand».' },
+      { s: 'Nous avons fini à temps ___ ton aide.', de: 'dank', r: 'grâce à', weg: '«dank» heisst «grâce à».' },
+      { s: 'Je ne sais pas ___ il viendra demain.', de: 'ob', r: 'si', weg: '«ob» heisst «si».' },
+      { s: 'Il faut lire le contrat ___ de le signer.', de: 'bevor', r: 'avant', weg: '«bevor» heisst «avant de» + Infinitiv.' },
+      { s: 'La lettre ___ tu as écrite est sur le bureau.', de: 'die', r: 'que', weg: 'Objekt im Relativsatz: «que».' },
+      { s: 'La personne ___ parle avec le client est ma cheffe.', de: 'die', r: 'qui', weg: 'Subjekt im Relativsatz: «qui».' },
+      { s: 'Le train est parti ___ cinq minutes.', de: 'vor', r: 'il y a', weg: '«vor» (Zeit in der Vergangenheit) heisst «il y a».' },
+      { s: 'Je travaille dans cette entreprise ___ le mois de mai.', de: 'seit', r: 'depuis', weg: '«seit» heisst «depuis».' },
+      { s: 'Elle est restée calme ___ le stress.', de: 'trotz', r: 'malgré', weg: '«trotz» heisst «malgré».' },
+      { s: 'Les fenêtres sont ___.', pre: 'ouvert', r: 'ouvertes', weg: '«les fenêtres» ist weiblich und Mehrzahl: ouvertes.' },
+      { s: 'La lettre que j\'ai ___ est sur ton bureau.', pre: 'écrit', r: 'écrite', weg: 'Das Objekt (la lettre) steht vor dem Verb, darum wird angepasst: écrite.' },
+      { s: 'Cette présentation est très ___.', pre: 'intéressant', r: 'intéressante', weg: '«la présentation» ist weiblich: intéressante.' },
+      { s: 'Elles se sont ___ devant la gare.', pre: 'rencontré', r: 'rencontrées', weg: 'Reflexives Verb mit «être», Subjekt weiblich Mehrzahl: rencontrées.' },
+      { s: 'Mes collègues sont ___ en retard.', pre: 'arrivés', r: null, weg: '«mes collègues» (männlich oder gemischt) Mehrzahl: arrivés stimmt.' },
     ],
   };
 
-  /* Satz mit d' durch klare 1-Wort-Lücke ersetzen, damit keine Apostroph-Tippfehler entstehen */
-  FR_GRAM_BANK[2][6] = {
-    before: 'Il n\'a pas ', prefill: 'des', after: ' questions pour le moment.',
-    answer: 'de', exactCase: false,
-    weg: 'Nach der Verneinung «ne ... pas» steht «de» statt «des».',
-  };
+  /* In das Format von ET.grammarSet umwandeln */
+  function frGapItem(q) {
+    const [before, after] = q.s.split('___');
+    return { before, after, prefill: q.pre || '', hint: q.de || null, answer: q.r, exactCase: false, weg: q.weg };
+  }
+
+  let frGramUsed = { 1: [], 2: [], 3: [] };
+  function pickFrGap(lvl) {
+    const bank = FR_GAP_BANK[lvl] || FR_GAP_BANK[2];
+    let avail = bank.map((_, i) => i).filter((i) => !frGramUsed[lvl].includes(i));
+    if (!avail.length) { frGramUsed[lvl] = []; avail = bank.map((_, i) => i); }
+    const idx = pick(avail);
+    frGramUsed[lvl].push(idx);
+    return bank[idx];
+  }
 
   ET.register({
     id: 'fr_grammatik',
     bereich: 'Französisch',
     name: 'Grammatik (Französisch)',
-    kurz: 'Französische Lücken ergänzen, Fehler berichtigen oder «korrekt» wählen.',
-    info: 'Schreibe das fehlende oder verbesserte französische Wort in das Feld (mit Akzenten wie é oder à). Stimmt der Satz bereits, klicke auf «korrekt».',
-    anzahl: [2, 3, 5],
-    maxPoints: (lvl) => (lvl === 1 ? 4 : 5),
+    kurz: 'Kurze französische Wörter in einen Satz einsetzen.',
+    info: 'Du siehst einen französischen Satz mit einer Lücke. Schreibe das passende französische Wort hinein (z.B. «et» für «und»). Das deutsche Wort steht in Klammern. Steht schon ein Wort im Feld, passe es an, falls nötig (z.B. weibliche Form mit -e). Stimmt es schon, klicke auf «korrekt».',
+    anzahl: [5, 10, 15],
+    maxPoints: () => 1,
     async run(stage, ctx) {
-      const bank = FR_GRAM_BANK[ctx.level] || FR_GRAM_BANK[2];
-      const n = ctx.level === 1 ? 4 : 5;
-      const errPool = shuffle(bank.filter((x) => x.answer !== null));
-      const okPool = shuffle(bank.filter((x) => x.answer === null));
-      const items = shuffle([...errPool.slice(0, n - 1), okPool[0]]);
-      return ET.grammarSet(stage, items, ctx);
+      const q = pickFrGap(ctx.level);
+      return ET.grammarSet(stage, [frGapItem(q)], ctx, { accents: ['à', 'â', 'é', 'è', 'ê', 'ç', 'î', 'ô', 'û'], focus: true });
     },
   });
 
@@ -119,6 +169,36 @@
         d: ['Oui, il fait beau dehors.', 'J\'aime le chocolat noir.', 'Au revoir, à l\'année prochaine.'],
         weg: 'Man nennt höflich die Person, mit der man verabredet ist.',
       },
+      {
+        prompt: 'Welche Frage passt zur Antwort?',
+        chat: [
+          { side: 'right', who: 'Toi', gap: true },
+          { side: 'left', who: 'Marc', text: 'J\'ai seize ans.' },
+        ],
+        r: 'Quel âge as-tu ?',
+        d: ['Où habites-tu ?', 'Comment tu t\'appelles ?', 'Quelle heure est-il ?'],
+        weg: 'Die Antwort nennt das Alter: «Quel âge as-tu ?».',
+      },
+      {
+        prompt: 'Wähle die passende Antwort im Café.',
+        chat: [
+          { side: 'left', who: 'Serveur', text: 'Bonjour, qu\'est-ce que vous désirez ?' },
+          { side: 'right', who: 'Toi', gap: true },
+        ],
+        r: 'Un café, s\'il vous plaît.',
+        d: ['Je m\'appelle Lucie.', 'Il fait chaud aujourd\'hui.', 'Au revoir, à demain !'],
+        weg: 'Im Café bestellt man höflich: «Un café, s\'il vous plaît».',
+      },
+      {
+        prompt: 'Wähle die passende Antwort.',
+        chat: [
+          { side: 'left', who: 'Léo', text: 'Tu as un frère ou une sœur ?' },
+          { side: 'right', who: 'Toi', gap: true },
+        ],
+        r: 'Oui, j\'ai une sœur.',
+        d: ['Oui, j\'ai faim.', 'Non, je n\'aime pas le sport.', 'Il est huit heures.'],
+        weg: 'Gefragt sind Geschwister: «j\'ai une sœur».',
+      },
     ],
     2: [
       {
@@ -161,6 +241,36 @@
         d: ['Vous devez chercher mieux.', 'Je n\'ai pas de site.', 'Bonne chance alors !'],
         weg: 'Hilfsbereit sofort die Adresse nennen passt im Kundenkontakt.',
       },
+      {
+        prompt: 'Wähle die passende Antwort im Büro.',
+        chat: [
+          { side: 'left', who: 'Collègue', text: 'Tu peux venir à la réunion demain à neuf heures ?' },
+          { side: 'right', who: 'Toi', gap: true },
+        ],
+        r: 'Oui, pas de problème, je serai là.',
+        d: ['Hier, j\'étais malade.', 'Non, la réunion était super.', 'Je suis né à neuf heures.'],
+        weg: 'Man sagt zu: «Oui, pas de problème, je serai là».',
+      },
+      {
+        prompt: 'Wähle die passende Antwort im Laden.',
+        chat: [
+          { side: 'left', who: 'Client', text: 'Est-ce que le magasin est ouvert le samedi ?' },
+          { side: 'right', who: 'Toi', gap: true },
+        ],
+        r: 'Oui, de neuf heures à seize heures.',
+        d: ['Non, je n\'ai pas de voiture.', 'Oui, c\'est trop cher.', 'Le samedi, il pleut souvent.'],
+        weg: 'Gefragt sind die Öffnungszeiten am Samstag.',
+      },
+      {
+        prompt: 'Welche Frage passt zur Antwort?',
+        chat: [
+          { side: 'right', who: 'Toi', gap: true },
+          { side: 'left', who: 'Amie', text: 'Bonne idée ! On se retrouve à dix-neuf heures ?' },
+        ],
+        r: 'Tu veux aller au cinéma ce soir ?',
+        d: ['Tu es allée où hier ?', 'Tu habites ici depuis quand ?', 'Tu as aimé le film ?'],
+        weg: '«Bonne idée !» antwortet auf einen Vorschlag.',
+      },
     ],
     3: [
       {
@@ -202,6 +312,36 @@
         r: 'Dans l\'attente de votre réponse, je vous prie d\'agréer mes salutations distinguées.',
         d: ['Salut, à plus tard !', 'Bisous et bonne journée !', 'Réponds vite s\'il te plaît.'],
         weg: 'Im formellen Geschäftsfranzösisch verwendet man eine höfliche Grussformel mit «vous».',
+      },
+      {
+        prompt: 'Wie reagierst du auf den Wunsch einer Kundin?',
+        chat: [
+          { side: 'left', who: 'Cliente', text: 'Je voudrais annuler ma commande, s\'il vous plaît.' },
+          { side: 'right', who: 'Toi', gap: true },
+        ],
+        r: 'Bien sûr. Pouvez-vous me donner votre numéro de commande ?',
+        d: ['Ce n\'est pas possible, au revoir.', 'Merci pour votre commande !', 'Vous devez commander plus.'],
+        weg: 'Höflich zusagen und nach der Bestellnummer fragen.',
+      },
+      {
+        prompt: 'Wähle die professionellste Antwort.',
+        chat: [
+          { side: 'left', who: 'Chef', text: 'Le client a appelé, il est mécontent du retard.' },
+          { side: 'right', who: 'Toi', gap: true },
+        ],
+        r: 'Je le rappelle tout de suite pour m\'excuser et lui donner une nouvelle date.',
+        d: ['Ce n\'est pas ma faute.', 'Il peut attendre encore un peu.', 'Super, merci pour l\'information !'],
+        weg: 'Sofort zurückrufen, sich entschuldigen und einen neuen Termin nennen.',
+      },
+      {
+        prompt: 'Wähle die passende Antwort.',
+        chat: [
+          { side: 'left', who: 'Collègue', text: 'Je n\'arrive pas à ouvrir le fichier que tu m\'as envoyé.' },
+          { side: 'right', who: 'Toi', gap: true },
+        ],
+        r: 'Désolé, je te le renvoie dans un autre format.',
+        d: ['C\'est normal, il est fermé.', 'Ouvre-le demain alors.', 'Je n\'ai rien envoyé, je crois.'],
+        weg: 'Sich entschuldigen und die Datei in einem anderen Format schicken.',
       },
     ],
   };
@@ -301,5 +441,5 @@
     },
   });
 
-  ET._testFranz = { FR_GRAM_BANK, FR_KOMM_BANK, FR_WORT_BANK };
+  ET._testFranz = { FR_GAP_BANK, frGapItem, FR_KOMM_BANK, FR_WORT_BANK };
 })();

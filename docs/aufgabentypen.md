@@ -36,3 +36,9 @@ Stufen: 1 = Einstieg, 2 = Testniveau, 3 = schwieriger. Offene Textschreib- und V
 | Logik | Numerische Verarbeitung | numerisch | – | ja | fertig | `shared/aufgaben-basis.js` |
 | Wahrnehmung | Fotos zusammensetzen | fotos | – | ja | fertig | `fage/aufgaben-fage.js` |
 | Wahrnehmung | Räumliches Sehen | raeumlich | – | ja | fertig | `shared/aufgaben-logik.js` |
+
+## Testformat einzelner Typen (Stand 10. Dezember 2026)
+
+- **Piktogramme merken:** Lernteil 20 Piktogramme, 90 Sekunden. Abfrage 20 Piktogramme einzeln, 7 davon bekannt, 13 neu, je Ja oder Nein. Im Lernmodus optional Pause von 10, 20 oder 30 Minuten.
+- **Rechtschreibung:** Ein Text mit 14 Zeilen, Zeilen einzeln, 8 Minuten. Pro Zeile höchstens ein Fehler: falsches Wort antippen und richtig schreiben oder «korrekt». Fehlerarten: Gross/Klein, Doppelkonsonant (komen), tz, ie, ck, Dehnungs-h, das/dass. Kandidaten pro Zeile mit Stufe, Prüfung mit Node-Skript (Wort genau einmal in der Zeile, kein Gross/Klein am Satzanfang).
+- **Französisch Grammatik:** Ein Satz mit einer Lücke pro Aufgabe. Gesucht sind vor allem Präpositionen und Konjunktionen (Hinweis auf Deutsch in Klammern), seltener die weibliche Form (-e anhängen).

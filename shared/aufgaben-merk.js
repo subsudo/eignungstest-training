@@ -1,7 +1,7 @@
 /* Aufgabentypen: Merkfähigkeit (gemeinsam für KV und FaGe)
-   - Piktogramme merken (id: 'merk_piktogramme', 24 eigene geometrische SVG-Piktogramme)
-   - Text merken (id: 'merk_text', 6 eigene Sachtexte mit Verständnisabfrage)
-   Im Lernmodus: Einprägen -> kurze Ablenkungsaufgabe -> Abfrage.
+   - Piktogramme merken (id: 'merk_piktogramme', 46 eigene SVG-Piktogramme)
+   - Text merken (id: 'merk_text', eigene Sachtexte mit Verständnisabfrage)
+   Im Lernmodus: Einprägen -> kurze Zwischenaufgabe oder Pause (10/20/30 Min.) -> Abfrage.
    In der Testsimulation: phase='learn' am Anfang, phase='recall' am Ende. */
 (function () {
   'use strict';
@@ -55,32 +55,98 @@
     { id: 'schirm', name: 'Schirm', d: '<path d="M10 34a22 22 0 0 1 44 0z"/><path d="M32 34v16a5 5 0 0 1-10 0" fill="none" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/>' },
     { id: 'schere', name: 'Schere', d: '<circle cx="18" cy="46" r="7" fill="none" stroke="#0f172a" stroke-width="4"/><circle cx="18" cy="18" r="7" fill="none" stroke="#0f172a" stroke-width="4"/><path d="M24 22l28 20M24 42l28-20" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/>' },
     { id: 'waage', name: 'Waage', d: '<path d="M32 12v40M18 52h28M14 22h36" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/><path d="M14 22l-6 14h12zM50 22l-6 14h12z"/>' },
+    { id: 'fisch', name: 'Fisch', d: '<path d="M6 32C14 20 34 18 46 32C34 46 14 44 6 32z"/><polygon points="44,32 58,20 58,44"/><circle cx="16" cy="30" r="2.6" fill="#fff"/>' },
+    { id: 'pilz', name: 'Pilz', d: '<path d="M8 34a24 22 0 0 1 48 0z"/><rect x="25" y="34" width="14" height="20" rx="4"/><circle cx="22" cy="24" r="3.5" fill="#fff"/><circle cx="38" cy="20" r="3" fill="#fff"/><circle cx="44" cy="29" r="2.5" fill="#fff"/>' },
+    { id: 'birne', name: 'Glühbirne', d: '<circle cx="32" cy="25" r="16"/><rect x="25" y="38" width="14" height="8"/><rect x="26" y="48" width="12" height="5" rx="2"/>' },
+    { id: 'zelt', name: 'Zelt', d: '<polygon points="32,10 6,54 58,54"/><polygon points="32,30 23,54 41,54" fill="#fff"/>' },
+    { id: 'kerze', name: 'Kerze', d: '<rect x="24" y="28" width="16" height="28" rx="2"/><path d="M32 8c6 7 6 12 0 15-6-3-6-8 0-15z"/>' },
+    { id: 'boot', name: 'Segelboot', d: '<polygon points="30,8 30,40 12,40"/><polygon points="34,14 34,40 50,40"/><path d="M8 44h48l-8 10H16z"/>' },
+    { id: 'apfel', name: 'Apfel', d: '<path d="M32 22c-6-5-20-4-20 12 0 12 8 22 14 22 3 0 4-2 6-2s3 2 6 2c6 0 14-10 14-22 0-16-14-17-20-12z"/><path d="M32 22c0-6 2-10 6-13" stroke="#0f172a" stroke-width="3.5" fill="none" stroke-linecap="round"/>' },
+    { id: 'flocke', name: 'Schneeflocke', d: '<path d="M32 8v48M11 20l42 24M53 20L11 44M27 11l5 5 5-5M27 53l5-5 5 5" fill="none" stroke="#0f172a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>' },
+    { id: 'tropfen', name: 'Tropfen', d: '<path d="M32 8C24 22 16 30 16 40a16 16 0 0 0 32 0c0-10-8-18-16-32z"/>' },
+    { id: 'sanduhr', name: 'Sanduhr', d: '<path d="M16 8h32v4c0 10-10 14-10 20s10 10 10 20v4H16v-4c0-10 10-14 10-20s-10-10-10-20z" fill="none" stroke="#0f172a" stroke-width="4" stroke-linejoin="round"/><path d="M23 51l9-9 9 9z"/>' },
+    { id: 'lupe', name: 'Lupe', d: '<circle cx="27" cy="27" r="15" fill="none" stroke="#0f172a" stroke-width="5"/><path d="M38 38l15 15" stroke="#0f172a" stroke-width="7" stroke-linecap="round"/>' },
+    { id: 'stuhl', name: 'Stuhl', d: '<path d="M20 8v48M44 34v22" fill="none" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/><rect x="18" y="30" width="30" height="6" rx="2"/>' },
+    { id: 'hut', name: 'Hut', d: '<path d="M20 42V20c0-4 4-6 12-6s12 2 12 6v22z"/><ellipse cx="32" cy="44" rx="26" ry="6"/><rect x="20" y="32" width="24" height="4" fill="#fff"/>' },
+    { id: 'rakete', name: 'Rakete', d: '<path d="M32 6c9 8 12 20 10 34H22C20 26 23 14 32 6z"/><circle cx="32" cy="24" r="5" fill="#fff"/><path d="M22 32l-8 14h9zM42 32l8 14h-9zM27 43h10l-5 13z"/>' },
+    { id: 'kaktus', name: 'Kaktus', d: '<rect x="27" y="10" width="10" height="44" rx="5"/><path d="M27 34h-8a4 4 0 0 1-4-4V21M37 28h8a4 4 0 0 0 4-4v-8" fill="none" stroke="#0f172a" stroke-width="7" stroke-linecap="round"/><rect x="18" y="52" width="28" height="6" rx="2"/>' },
+    { id: 'wuerfel', name: 'Würfel', d: '<rect x="10" y="10" width="44" height="44" rx="8"/><circle cx="22" cy="22" r="4.5" fill="#fff"/><circle cx="32" cy="32" r="4.5" fill="#fff"/><circle cx="42" cy="42" r="4.5" fill="#fff"/>' },
   ];
 
   const picSvg = (p) => `<svg viewBox="0 0 64 64" fill="#0f172a" aria-label="${esc(p.name)}">${p.d}</svg>`;
 
+  /* Stufe 2 entspricht dem Testformat: 20 Piktogramme während 90 Sekunden einprägen,
+     danach 20 Piktogramme einzeln abfragen (7 bekannte, 13 neue). */
+  const PIC_LEVELS = {
+    1: { learn: 12, old: 5, neu: 7, sek: 90 },
+    2: { learn: 20, old: 7, neu: 13, sek: 90 },
+    3: { learn: 24, old: 8, neu: 16, sek: 90 },
+  };
+
   function buildPicSet(lvl) {
-    const nLearn = [6, 8, 10][lvl - 1];
-    const nQuiz = [8, 10, 12][lvl - 1];
-    const half = nQuiz / 2;
+    const cfg = PIC_LEVELS[lvl] || PIC_LEVELS[2];
     const pool = shuffle(PICS);
-    const learned = pool.slice(0, nLearn);
-    const unseen = pool.slice(nLearn, nLearn + half);
-    const quiz = shuffle([...shuffle(learned).slice(0, half), ...unseen]);
+    const learned = pool.slice(0, cfg.learn);
+    const unseen = pool.slice(cfg.learn, cfg.learn + cfg.neu);
+    const quiz = shuffle([...shuffle(learned).slice(0, cfg.old), ...unseen]);
     const learnedIds = new Set(learned.map((x) => x.id));
-    return { learned, quiz, learnedIds };
+    return { learned, quiz, learnedIds, sek: cfg.sek };
   }
+
+  /* Einprägen: Raster mit allen Piktogrammen. Im Lernmodus mit eigener Uhr (läuft automatisch ab),
+     in der Testsimulation übernimmt die Uhr der Engine. */
+  async function showLearnGrid(stage, ctx, set, intro) {
+    const btn = h('button', { type: 'button', class: 'btn primary' }, 'Fertig eingeprägt');
+    const clock = h('span', { class: 'clock num' });
+    const grid = h('div', { class: 'pic-grid dense' }, set.learned.map((p) => h('div', { class: 'pic-card', html: picSvg(p) })));
+    stage.replaceChildren(h('div', { class: 'ui' },
+      h('div', { class: 'learn-bar' }, h('p', { class: 'muted', style: 'margin:0' }, intro), ctx.mode === 'test' ? null : clock),
+      grid,
+      h('div', { class: 'btn-row' }, btn)));
+    let done = false;
+    btn.onclick = () => { done = true; };
+    if (ctx.mode === 'test') {
+      await new Promise((res) => (btn.onclick = res));
+      return;
+    }
+    const end = Date.now() + set.sek * 1000;
+    for (;;) {
+      const left = Math.max(0, Math.ceil((end - Date.now()) / 1000));
+      clock.textContent = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`;
+      if (!left || done) break;
+      await ctx.wait(250);
+    }
+  }
+
+  /* Zwischen Einprägen und Abfrage: kurze Zwischenaufgabe oder eingestellte Wartezeit */
+  async function afterLearn(stage, ctx) {
+    const min = (ctx.opt && ctx.opt.pause) || 0;
+    if (min > 0) await ET.pause(stage, ctx, min, `Die Abfrage startet nach ${min} Minuten automatisch. Du kannst in der Zwischenzeit etwas anderes machen.`);
+    else await distract(stage, ctx);
+  }
+
+  const PAUSE_OPTION = {
+    key: 'pause',
+    titel: 'Pause vor der Abfrage',
+    werte: [
+      { v: 0, l: 'Keine', d: 'kurze Zwischenaufgabe' },
+      { v: 10, l: '10 Min.', d: 'mit Countdown' },
+      { v: 20, l: '20 Min.', d: 'mit Countdown' },
+      { v: 30, l: '30 Min.', d: 'mit Countdown' },
+    ],
+  };
 
   ET.register({
     id: 'merk_piktogramme',
     bereich: 'Merkfähigkeit',
     name: 'Piktogramme merken',
-    kurz: 'Bildsymbole einprägen und nach einer Pause wiedererkennen.',
-    info: 'Präge dir die gezeigten Piktogramme gut ein. Nach einer kurzen Pause entscheidest du bei jedem Symbol mit «Ja» oder «Nein», ob es vorher dabei war.',
-    learnInfo: 'Präge dir diese Piktogramme gut ein. Am Ende der Testsimulation wirst du dazu abgefragt.',
-    recallInfo: 'Entscheide bei jedem Piktogramm, ob es am Anfang der Simulation gezeigt wurde (Ja) oder neu ist (Nein).',
-    anzahl: [1, 2],
-    maxPoints: (lvl) => [8, 10, 12][lvl - 1],
+    kurz: 'Bildsymbole einprägen und später einzeln wiedererkennen.',
+    info: 'Du siehst viele Piktogramme während 1 Minute 30 Sekunden (im Test sind es 20). Präge sie dir gut ein. Danach kommen Piktogramme einzeln nacheinander. Entscheide bei jedem: War es vorher dabei (Ja) oder ist es neu (Nein)? Stufe 1: 12 Piktogramme, Stufe 2: 20 wie im Test, Stufe 3: 24.',
+    learnInfo: 'Präge dir diese Piktogramme gut ein. Du hast 1 Minute 30 Sekunden Zeit. Am Ende der Testsimulation wirst du dazu abgefragt.',
+    recallInfo: 'Du siehst Piktogramme einzeln nacheinander. Entscheide bei jedem, ob es am Anfang der Simulation gezeigt wurde (Ja) oder neu ist (Nein).',
+    anzahl: [1],
+    optionen: [PAUSE_OPTION],
+    maxPoints: (lvl) => { const c = PIC_LEVELS[lvl] || PIC_LEVELS[2]; return c.old + c.neu; },
     async run(stage, ctx) {
       const phase = ctx.phase || 'normal';
       const mem = ctx.session && ctx.session.mem;
@@ -88,13 +154,7 @@
       if (phase === 'learn') {
         const set = buildPicSet(ctx.level);
         if (mem) mem.merk_piktogramme = set;
-        const done = h('button', { type: 'button', class: 'btn primary' }, 'Weiter');
-        stage.replaceChildren(
-          h('div', { class: 'ui' },
-            h('p', { class: 'muted', style: 'margin-bottom:10px' }, `Präge dir diese ${set.learned.length} Piktogramme gut ein. Sie werden am Ende des Tests abgefragt.`),
-            h('div', { class: 'pic-grid' }, set.learned.map((p) => h('div', { class: 'pic-card', html: picSvg(p) }))),
-            h('div', { class: 'btn-row' }, done)));
-        await new Promise((res) => (done.onclick = res));
+        await showLearnGrid(stage, ctx, set, `Präge dir diese ${set.learned.length} Piktogramme ein.`);
         return { points: 0, max: 0 };
       }
 
@@ -103,43 +163,35 @@
         set = mem.merk_piktogramme;
       } else {
         set = buildPicSet(ctx.level);
-        /* Lernphase im Übungsmodus */
-        const goBtn = h('button', { type: 'button', class: 'btn primary' }, 'Ich habe sie mir gemerkt');
-        stage.replaceChildren(
-          h('div', { class: 'ui' },
-            h('p', { class: 'kicker' }, 'Schritt 1 · Einprägen'),
-            h('p', { class: 'muted', style: 'margin-bottom:10px' }, `Präge dir diese ${set.learned.length} Piktogramme gut ein.`),
-            h('div', { class: 'pic-grid' }, set.learned.map((p) => h('div', { class: 'pic-card', html: picSvg(p) }))),
-            h('div', { class: 'btn-row' }, goBtn)));
-        await new Promise((res) => (goBtn.onclick = res));
-        await distract(stage, ctx);
+        await showLearnGrid(stage, ctx, set, `Präge dir diese ${set.learned.length} Piktogramme ein.`);
+        await afterLearn(stage, ctx);
       }
 
-      /* Abfragephase */
-      const ans = Array(set.quiz.length).fill(null);
-      const done = h('button', { type: 'button', class: 'btn primary', disabled: true }, 'Fertig');
-      const cards = set.quiz.map((p, i) => {
-        const yBtn = h('button', { type: 'button' }, 'Ja');
-        const nBtn = h('button', { type: 'button' }, 'Nein');
-        const setAns = (v) => {
-          ans[i] = v;
-          yBtn.classList.toggle('sel', v === true);
-          nBtn.classList.toggle('sel', v === false);
-          done.disabled = ans.includes(null);
-        };
-        yBtn.onclick = () => setAns(true);
-        nBtn.onclick = () => setAns(false);
-        return h('div', { class: 'pic-card' },
-          h('div', { html: picSvg(p) }),
-          h('div', { class: 'pic-yn' }, yBtn, nBtn));
-      });
-
-      stage.replaceChildren(
-        h('div', { class: 'ui' },
-          h('p', { class: 'muted', style: 'margin-bottom:10px' }, 'Waren diese Piktogramme vorhin dabei? Wähle jeweils «Ja» oder «Nein».'),
-          h('div', { class: 'pic-grid' }, cards),
-          h('div', { class: 'btn-row' }, done)));
-      await new Promise((res) => (done.onclick = res));
+      /* Abfrage: ein Piktogramm nach dem anderen */
+      const ans = [];
+      ctx.partial = { points: 0 };
+      for (let i = 0; i < set.quiz.length; i++) {
+        const p = set.quiz[i];
+        const v = await new Promise((res) => {
+          const yBtn = h('button', { type: 'button', onclick: () => res(true) }, 'Ja');
+          const nBtn = h('button', { type: 'button', onclick: () => res(false) }, 'Nein');
+          stage.replaceChildren(h('div', { class: 'ui' },
+            h('div', { class: 'rs-step muted num' }, h('span', {}, `Piktogramm ${i + 1} von ${set.quiz.length}`), h('span', {}, 'Tasten: J = Ja, N = Nein')),
+            h('div', { class: 'pic-single' },
+              h('div', { class: 'pic-card', html: picSvg(p) }),
+              h('p', { style: 'margin:0;font-weight:500' }, 'War dieses Piktogramm vorher dabei?'),
+              h('div', { class: 'pic-yn' }, yBtn, nBtn))));
+          ctx.keys = (e) => {
+            const k = e.key.toLowerCase();
+            if (k === 'j' || k === '1') res(true);
+            if (k === 'n' || k === '2') res(false);
+          };
+        });
+        ctx.keys = null;
+        ans.push(v);
+        if (v === set.learnedIds.has(p.id)) ctx.partial.points++;
+        await ctx.wait(120);
+      }
 
       let pts = 0;
       const tr = set.quiz.map((p, i) => {
@@ -152,7 +204,7 @@
       return {
         points: pts, max: set.quiz.length,
         loesung: `<table class="sol">${tr.join('')}</table>`,
-        weg: 'Verbinde beim Einprägen mehrere Symbole innerlich zu einer kleinen Geschichte (z.B. «Mit dem Schlüssel öffne ich das Haus und trinke eine Tasse»).',
+        weg: 'Verbinde beim Einprägen mehrere Symbole innerlich zu einer kleinen Geschichte (z.B. «Mit dem Schlüssel öffne ich das Haus und trinke eine Tasse»). Nur ein Teil der gezeigten Piktogramme kommt in der Abfrage wieder vor, die meisten sind neu.',
       };
     },
   });
@@ -273,7 +325,8 @@
     info: 'Lies den kurzen Sachtext aufmerksam und präge dir Zahlen, Orte und Zusammenhänge ein. Nach einer kurzen Pause beantwortest du Fragen ohne den Text.',
     learnInfo: 'Lies den Text aufmerksam und präge dir alle wichtigen Angaben ein. Am Ende der Testsimulation folgen Fragen dazu.',
     recallInfo: 'Beantworte die Fragen zu dem Text, den du am Anfang der Testsimulation gelesen hast.',
-    anzahl: [1, 2],
+    anzahl: [1],
+    optionen: [PAUSE_OPTION],
     maxPoints: (lvl) => (lvl === 1 ? 4 : 5),
     async run(stage, ctx) {
       const phase = ctx.phase || 'normal';
@@ -305,7 +358,7 @@
             h('div', { class: 'reading-box', style: 'margin-top:10px' }, h('h3', {}, item.title), h('p', {}, item.text)),
             h('div', { class: 'btn-row' }, goBtn)));
         await new Promise((res) => (goBtn.onclick = res));
-        await distract(stage, ctx);
+        await afterLearn(stage, ctx);
       }
 
       /* Abfrage aller Fragen auf einer übersichtlichen Seite */
